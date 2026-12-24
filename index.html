@@ -9,9 +9,10 @@
   <meta property="og:description" content="Sunday, 24 January 2027 · Nuptial Mass at 10:30 A.M. · Our Lady of Lourdes Church, Manapparai">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/church-plate.jpg">
-  <meta name="theme-color" content="#f6f1e7">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%235c1627' stroke='%23c9a85d' stroke-width='2.5'/%3E%3Cpath d='M32 14v36M22 25h20' stroke='%23f6e7c2' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="preload" as="image" href="assets/church-plate.jpg" fetchpriority="high">
+  <meta name="theme-color" content="#f9f5ec">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23faf6ee' stroke='%23b4904f' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='26' fill='%238f6e34'%3ENJ%3C/text%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets/cover-stationery.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/church-plate.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Tamil:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -36,51 +37,76 @@
   <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- =========================================================
-       GATEFOLD / ENVELOPE OPENING COVER
+       BOTANICAL DECKLE-EDGE "NJ" OPENING COVER
+       Inspired by the family's ivory, champagne-gold & sage card
        ========================================================= -->
   <section id="cover" class="cover" aria-label="Wedding invitation cover">
-    <div class="cover-backdrop-photo" aria-hidden="true">
-      <img src="assets/church-plate.jpg" alt="" decoding="async">
-    </div>
-
     <div class="cover-panel cover-panel--left" aria-hidden="true"></div>
     <div class="cover-panel cover-panel--right" aria-hidden="true"></div>
 
-    <div class="cover-card" data-tilt>
+    <div class="cover-stage" data-tilt>
+      <img class="cover-flatlay" src="assets/cover-stationery.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
       <div class="cover-sheen" aria-hidden="true"></div>
-      <div class="cover-inner-frame">
-        <p class="eyebrow eyebrow--plain">Ad Majorem Dei Gloriam</p>
 
-        <div class="cover-cross" aria-hidden="true">
-          <svg viewBox="0 0 28 38" width="22" height="30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-            <line x1="14" y1="2" x2="14" y2="36"/>
-            <line x1="5" y1="12" x2="23" y2="12"/>
-            <circle cx="14" cy="12" r="2.2" fill="currentColor" stroke="none"/>
-          </svg>
+      <div class="cover-content">
+        <!-- Delicate olive-gold botanical sprig -->
+        <svg class="cover-sprig" viewBox="0 0 48 44" width="38" height="34" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M24 41V10"/>
+          <path d="M24 12C20 8 20 3 24 2C28 3 28 8 24 12Z" fill="currentColor" fill-opacity="0.22"/>
+          <path d="M24 22C17 20 13 15 12 10C17 11 22 15 24 22Z" fill="currentColor" fill-opacity="0.18"/>
+          <path d="M24 22C31 20 35 15 36 10C31 11 26 15 24 22Z" fill="currentColor" fill-opacity="0.18"/>
+          <path d="M24 31C16 29 12 24 10 19C16 20 21 24 24 31Z" fill="currentColor" fill-opacity="0.16"/>
+          <path d="M24 31C32 29 36 24 38 19C32 20 27 24 24 31Z" fill="currentColor" fill-opacity="0.16"/>
+        </svg>
+
+        <p class="cover-blessing">
+          With the blessings of God the Almighty<br>
+          &amp; our Blessed Mother Mary
+        </p>
+
+        <div class="nj-monogram" aria-label="NJ Monogram">
+          <span class="nj-letter nj-letter--n">N</span>
+          <span class="nj-letter nj-letter--j">J</span>
         </div>
 
-        <p class="cover-prelude">With the blessings of God and our families</p>
+        <p class="cover-kicker">Holy Matrimony</p>
+
+        <div class="rings-lockup" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <svg class="rings-svg" viewBox="0 0 46 24" width="38" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="17" cy="12" r="8.5"/>
+            <circle cx="29" cy="12" r="8.5"/>
+            <path d="M17 3.5l1.2-2h-2.4z" fill="currentColor" stroke="none"/>
+          </svg>
+          <span class="rings-of">OF</span>
+          <span class="ornament-line"></span>
+        </div>
 
         <h1 class="cover-names">
-          <span class="script-name">Navin</span>
-          <span class="cover-amp">&amp;</span>
-          <span class="script-name">Joy</span>
+          <span class="cover-couple-line">Issack Navin <span class="cover-amp">&amp;</span> Joy Prasanna</span>
         </h1>
 
-        <p class="cover-date-tag">24 &middot; January &middot; 2027 &nbsp;|&nbsp; Manapparai</p>
-
-        <p class="cover-subtitle">Request the honour of your presence<br>at the celebration of their Holy Matrimony</p>
+        <div class="cover-date-row" aria-label="Sunday, 24 January 2027 at 10:30 A.M.">
+          <span class="cd-side">On Sunday</span>
+          <span class="cd-divider" aria-hidden="true"></span>
+          <span class="cd-center">
+            <strong>24<sup>th</sup></strong>
+            <small>January &middot; 2027</small>
+          </span>
+          <span class="cd-divider" aria-hidden="true"></span>
+          <span class="cd-side">10:30 A.M.</span>
+        </div>
 
         <button id="open-btn" class="wax-seal-btn" type="button" aria-describedby="seal-hint">
           <span class="seal-ripple" aria-hidden="true"></span>
           <span class="wax-seal" aria-hidden="true">
             <span class="wax-seal-rim">
-              <span class="wax-seal-monogram">N&thinsp;&amp;&thinsp;J</span>
+              <span class="wax-seal-monogram">NJ</span>
             </span>
           </span>
           <span class="open-pill">Open Invitation</span>
         </button>
-        <p id="seal-hint" class="tap-hint">&#10022; Tap the wax seal to enter &#10022;</p>
+        <p id="seal-hint" class="tap-hint">&#10022; Tap the NJ seal to open &#10022;</p>
       </div>
     </div>
   </section>
@@ -92,7 +118,7 @@
     <nav class="site-nav" aria-label="Invitation sections">
       <a href="#invitation" data-nav>Invitation</a>
       <a href="#save-the-date" data-nav>Date</a>
-      <a href="#hero" class="nav-monogram" aria-label="Back to top">N&thinsp;&amp;&thinsp;J</a>
+      <a href="#hero" class="nav-monogram" aria-label="Back to top">NJ</a>
       <a href="#venues" data-nav>Venues</a>
       <a href="#schedule" data-nav>Schedule</a>
     </nav>
@@ -170,9 +196,18 @@
     <section id="invitation" class="section-pad cv-auto">
       <div class="stationery-card arch-card reveal-up">
         <p class="eyebrow eyebrow--flourish"><span>By the Grace of God</span></p>
-        <h2 class="section-heading">Together in Faith &amp; Love</h2>
+        <h2 class="section-heading">Holy Matrimony</h2>
+        <div class="rings-lockup rings-lockup--card" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <svg class="rings-svg" viewBox="0 0 46 24" width="38" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="17" cy="12" r="8.5"/>
+            <circle cx="29" cy="12" r="8.5"/>
+          </svg>
+          <span class="rings-of">OF</span>
+          <span class="ornament-line"></span>
+        </div>
         <p class="body-copy invitation-intro">
-          With the blessings of God the Almighty and the loving intercession of our Blessed Mother Mary, we cordially invite you to celebrate the Holy Matrimony of
+          With the blessings of God the Almighty and the loving intercession of our Blessed Mother Mary, we cordially invite you to join us in celebrating the Holy Matrimony of
         </p>
 
         <div class="couple-grid">
@@ -222,11 +257,17 @@
         <div id="scratch-card" class="scratch-card" aria-live="polite">
           <div class="scratch-foil-shimmer" aria-hidden="true"></div>
           <div class="scratch-reveal-content">
-            <p class="eyebrow eyebrow--plain">The Nuptial Mass</p>
-            <p class="revealed-day">Sunday</p>
-            <p class="revealed-date">24 January 2027</p>
-            <div class="mini-rule" aria-hidden="true"></div>
-            <p class="revealed-time">10:30 A.M.</p>
+            <p class="eyebrow eyebrow--plain">Save the Date</p>
+            <div class="card-date-lockup">
+              <span class="cd-side">On Sunday</span>
+              <span class="cd-divider" aria-hidden="true"></span>
+              <span class="cd-center">
+                <strong>24<sup>th</sup></strong>
+                <small>January<br>2027</small>
+              </span>
+              <span class="cd-divider" aria-hidden="true"></span>
+              <span class="cd-side cd-side--mass">Sacred Vows &amp; Mass<br><strong>10:30 A.M.</strong></span>
+            </div>
             <p class="revealed-place">Our Lady of Lourdes Church, Manapparai</p>
           </div>
           <canvas id="scratch-canvas" aria-label="Gold scratch foil covering the wedding date. Drag across or use the Reveal Date button below."></canvas>
@@ -503,6 +544,7 @@
         Your gracious presence and prayers will bless the beginning of their life together.
       </p>
 
+      <p class="footer-monogram-nj" aria-hidden="true">NJ</p>
       <p class="footer-monogram script-name reveal-bloom">Navin &amp; Joy</p>
       <p class="eyebrow eyebrow--plain reveal-up">24 January 2027 &middot; Manapparai</p>
 

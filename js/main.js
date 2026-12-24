@@ -52,7 +52,7 @@
   function triggerGoldBurst(originX, originY, count = 48) {
     if (!burstCanvas || !bCtx || prefersReducedMotion.matches) return;
     sizeBurstCanvas();
-    const palette = ['#d7be83', '#f2e2b8', '#a8843f', '#ffffff', '#8c2d45', '#e9c87a'];
+    const palette = ['#d7be83', '#f5e8c8', '#b4904f', '#ffffff', '#8f6e34', '#7d8568'];
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
       const speed = 2.2 + Math.random() * 6.4;
