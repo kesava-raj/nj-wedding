@@ -138,37 +138,51 @@ body.petals-paused #petals-canvas {
   opacity: 0;
 }
 
-/* Floating Pause/Play Motion Control (WCAG 2.2.2) */
+/* Visually hidden accessible text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Compact circular Pause/Play Motion Control (WCAG 2.2.2) — never blocks cards/countdown */
 .motion-toggle {
   position: fixed;
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  right: max(1rem, env(safe-area-inset-right));
+  top: calc(3.6rem + env(safe-area-inset-top));
+  right: max(0.7rem, env(safe-area-inset-right));
   z-index: 65;
+  width: 34px;
+  height: 34px;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.44rem 0.9rem;
-  border-radius: 999px;
-  border: 1px solid rgba(168, 132, 63, 0.48);
-  background: rgba(252, 249, 242, 0.9);
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(180, 144, 79, 0.5);
+  background: rgba(255, 253, 248, 0.88);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--ink-soft);
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 4px 18px rgba(44, 34, 29, 0.08);
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-spring);
+  box-shadow: 0 4px 14px rgba(60, 47, 37, 0.1);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.35s ease, transform 0.25s var(--ease-spring);
+}
+
+body.cover-active .motion-toggle {
+  top: max(0.85rem, env(safe-area-inset-top));
 }
 
 .motion-toggle:hover {
   background: var(--paper-card);
   color: var(--burgundy);
   border-color: var(--gold);
-  transform: translateY(-1px);
+  transform: scale(1.06);
 }
 
 .motion-icon {
@@ -888,9 +902,22 @@ body.petals-paused .motion-icon {
   display: grid;
   grid-template-columns: 1fr auto auto auto 1fr;
   align-items: center;
-  gap: 0.55rem 0.75rem;
+  gap: 0.45rem 0.55rem;
   width: min(100%, 23rem);
   margin: 0.5rem auto 0.9rem;
+}
+
+@media (max-width: 420px) {
+  .card-date-lockup {
+    gap: 0.3rem 0.42rem;
+  }
+  .cd-divider {
+    height: 2.3rem;
+  }
+  .cd-side {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
 }
 
 .cd-divider {
@@ -2132,58 +2159,10 @@ body.cover-active .site-header {
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Native CSS Scroll-Driven Animations where supported */
+  /* Ensure reveal animations NEVER trap content at opacity: 0 on iOS Safari.
+     Use compositor-safe class toggles driven by IntersectionObserver; reserve
+     scroll-driven view() timelines purely for continuous parallax & rail draw. */
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .reveal-up {
-      animation: reveal-up-anim auto linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 75%;
-    }
-    @keyframes reveal-up-anim {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .reveal-left {
-      animation: reveal-left-anim auto linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 78%;
-    }
-    @keyframes reveal-left-anim {
-      from { opacity: 0; transform: translateX(-28px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    .reveal-right {
-      animation: reveal-right-anim auto linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 78%;
-    }
-    @keyframes reveal-right-anim {
-      from { opacity: 0; transform: translateX(28px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    .reveal-bloom {
-      animation: reveal-bloom-anim auto linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 75%;
-    }
-    @keyframes reveal-bloom-anim {
-      from { opacity: 0; transform: scale(0.72) rotate(-6deg); }
-      to { opacity: 1; transform: scale(1) rotate(0); }
-    }
-
-    .reveal-clip {
-      animation: reveal-clip-anim auto linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 82%;
-    }
-    @keyframes reveal-clip-anim {
-      from { opacity: 0.25; clip-path: inset(12% 8% 12% 8% round 16px); transform: scale(0.96); }
-      to { opacity: 1; clip-path: inset(0% 0% 0% 0% round 10px); transform: scale(1); }
-    }
-
     .parallax-wrap {
       view-timeline: --church-tl block;
     }
@@ -2211,22 +2190,27 @@ body.cover-active .site-header {
     }
   }
 
-  /* Fallback classes driven by IntersectionObserver when view() isn't supported */
+  /* Rock-solid IntersectionObserver reveal classes (works on iOS Safari & WhatsApp WebView) */
   .reveal-fallback {
     opacity: 0;
     transform: translateY(24px);
-    transition: opacity 0.8s var(--ease-editorial), transform 0.85s var(--ease-editorial);
+    transition: opacity 0.75s var(--ease-editorial), transform 0.8s var(--ease-editorial), clip-path 0.85s var(--ease-editorial);
   }
   .reveal-fallback.is-left { transform: translateX(-24px); }
   .reveal-fallback.is-right { transform: translateX(24px); }
-  .reveal-fallback.is-visible { opacity: 1; transform: translate(0, 0); }
+  .reveal-fallback.is-bloom { transform: scale(0.82) rotate(-5deg); }
+  .reveal-fallback.is-clip { clip-path: inset(8% 5% 8% 5% round 12px); }
+  .reveal-fallback.is-visible {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0);
+    clip-path: inset(0% 0% 0% 0% round 10px);
+  }
 }
 
 @media (max-width: 719px) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .reveal-left, .reveal-right {
-      animation-name: reveal-up-anim;
-    }
+  .reveal-fallback.is-left,
+  .reveal-fallback.is-right {
+    transform: translateY(22px);
   }
 }
 

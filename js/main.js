@@ -147,6 +147,7 @@
       body.classList.add('is-open');
       window.scrollTo({ top: 0, behavior: 'auto' });
       cover.classList.add('is-exiting');
+      sweepVisible();
     }, 1520));
 
     // Act 4: clean hide & initialize scratch foil
@@ -246,28 +247,50 @@
   }
 
   /* -------------------------------------------------------------------
-     SCROLL REVEAL FALLBACK (browsers without animation-timeline: view())
+     ROCK-SOLID SCROLL REVEALS (Works reliably on iOS Safari & WebView)
+     Never traps elements at opacity: 0 inside nav jumps or cover opens.
      ------------------------------------------------------------------- */
-  if (!supportsViewTimeline && !prefersReducedMotion.matches) {
-    const targets = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-bloom, .reveal-clip');
-    targets.forEach((el) => {
+  const revealTargets = [...document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-bloom, .reveal-clip')];
+  if (!prefersReducedMotion.matches && revealTargets.length > 0) {
+    revealTargets.forEach((el) => {
       el.classList.add('reveal-fallback');
       if (el.classList.contains('reveal-left')) el.classList.add('is-left');
       if (el.classList.contains('reveal-right')) el.classList.add('is-right');
+      if (el.classList.contains('reveal-bloom')) el.classList.add('is-bloom');
+      if (el.classList.contains('reveal-clip')) el.classList.add('is-clip');
     });
+
+    const revealInView = (el) => {
+      el.classList.add('is-visible');
+      io.unobserve(el);
+    };
 
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.95) {
+            revealInView(entry.target);
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0.04, rootMargin: '0px 0px 40px 0px' }
     );
-    targets.forEach((el) => io.observe(el));
+    revealTargets.forEach((el) => io.observe(el));
+
+    // Safety sweep: ensure anything already above/in viewport after hash-jump is visible
+    var sweepVisible = () => {
+      const limit = window.innerHeight * 1.08;
+      for (const el of revealTargets) {
+        if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top < limit) {
+          revealInView(el);
+        }
+      }
+    };
+    window.addEventListener('scroll', sweepVisible, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(sweepVisible, 80));
+    setTimeout(sweepVisible, 250);
+  } else {
+    var sweepVisible = () => {};
   }
 
   /* -------------------------------------------------------------------
@@ -282,11 +305,13 @@
   let scratchCtx = null;
   let scratching = false;
   let foilRevealed = false;
+  let foilInitialized = false;
 
   function initScratchFoil() {
     if (!scratchCanvas || foilRevealed) return;
     const rect = scratchCanvas.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
+    foilInitialized = true;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = rect.width;
@@ -399,6 +424,8 @@
   function revealDate() {
     if (foilRevealed) return;
     foilRevealed = true;
+    const frame = scratchCard?.closest('.reveal-fallback');
+    if (frame) frame.classList.add('is-visible');
     scratchCanvas?.classList.add('is-revealed');
     scratchCard?.classList.add('is-cleared');
     if (revealBtn) revealBtn.hidden = true;
@@ -434,13 +461,19 @@
     if (total > 0 && cleared / total > 0.36) revealDate();
   }
 
+  let moveCount = 0;
   scratchCanvas?.addEventListener('pointerdown', (e) => {
     if (foilRevealed) return;
     scratching = true;
-    scratchCanvas.setPointerCapture(e.pointerId);
+    moveCount = 0;
+    try { scratchCanvas.setPointerCapture(e.pointerId); } catch {}
     scratchAt(e);
   });
-  scratchCanvas?.addEventListener('pointermove', scratchAt);
+  scratchCanvas?.addEventListener('pointermove', (e) => {
+    if (!scratching || foilRevealed) return;
+    scratchAt(e);
+    if (++moveCount % 10 === 0) checkClearedRatio();
+  });
   scratchCanvas?.addEventListener('pointerup', () => {
     if (!scratching) return;
     scratching = false;
@@ -456,6 +489,16 @@
       initScratchFoil();
     }
   });
+
+  // Also ensure foil paints the moment the Save the Date section enters view
+  if (scratchCard && 'IntersectionObserver' in window) {
+    const foilObserver = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting) && !foilRevealed && !foilInitialized) {
+        initScratchFoil();
+      }
+    }, { threshold: 0.05 });
+    foilObserver.observe(scratchCard);
+  }
 
   let resizeTimer = null;
   window.addEventListener('resize', () => {
@@ -681,8 +724,10 @@
 
   function syncPetalsState() {
     body.classList.toggle('petals-paused', petalsPaused);
-    if (motionLabel) motionLabel.textContent = petalsPaused ? 'Play motion' : 'Pause motion';
-    motionToggle?.setAttribute('aria-label', petalsPaused ? 'Play ambient motion' : 'Pause ambient motion');
+    const label = petalsPaused ? 'Play ambient motion' : 'Pause ambient motion';
+    if (motionLabel) motionLabel.textContent = label;
+    motionToggle?.setAttribute('aria-label', label);
+    motionToggle?.setAttribute('title', label);
 
     if (petalsPaused) {
       if (petalsRaf) cancelAnimationFrame(petalsRaf);
