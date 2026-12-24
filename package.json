@@ -1,0 +1,13 @@
+{
+  "name": "navin-joy-wedding",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node node_modules/http-server/bin/http-server . -c-1 -p 5173 -o",
+    "build": "node build.mjs",
+    "preview": "node node_modules/http-server/bin/http-server dist -c-1 -p 4173 -o"
+  },
+  "devDependencies": {
+    "http-server": "14.1.1"
+  }
+}
