@@ -1,8 +1,8 @@
 /* =====================================================================
    Navin & Joy — Holy Matrimony Interactions
-   Envelope gatefold open, antique gold scratch foil, countdown,
-   drifting petals (with WCAG 2.2.2 pause control), .ics download,
-   scroll-progress & IntersectionObserver fallbacks.
+   Gatefold seal burst, 3D tilt, antique gold foil scratch card,
+   digit-pop countdown, blessing wishes + WhatsApp sharing, .ics export,
+   active nav highlighting, sunlit dust motes, and smooth fallbacks.
    ===================================================================== */
 
 (() => {
@@ -12,6 +12,7 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const supportsViewTimeline = window.CSS?.supports?.('(animation-timeline: view()) and (animation-range: entry)');
   const supportsScrollTimeline = window.CSS?.supports?.('animation-timeline: scroll()');
+  const supportsFineHover = window.matchMedia('(hover: hover) and (pointer: fine)');
 
   const body = document.body;
   const cover = document.getElementById('cover');
@@ -19,6 +20,8 @@
   const replayBtn = document.getElementById('replay-cover-btn');
   const header = document.getElementById('site-header');
   const toastEl = document.getElementById('toast');
+  const burstCanvas = document.getElementById('burst-canvas');
+  const bCtx = burstCanvas?.getContext('2d') || null;
 
   /* -------------------------------------------------------------------
      TOAST FEEDBACK
@@ -29,9 +32,67 @@
     toastEl.textContent = message;
     toastEl.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.hidden = true;
-    }, 2800);
+    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 3000);
+  }
+
+  /* -------------------------------------------------------------------
+     SHARED CELEBRATION GOLD SPARK BURST (seal open, wishes, reveal)
+     ------------------------------------------------------------------- */
+  let burstParticles = [];
+  let burstRaf = null;
+
+  function sizeBurstCanvas() {
+    if (!burstCanvas || !bCtx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    burstCanvas.width = Math.round(window.innerWidth * dpr);
+    burstCanvas.height = Math.round(window.innerHeight * dpr);
+    bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function triggerGoldBurst(originX, originY, count = 48) {
+    if (!burstCanvas || !bCtx || prefersReducedMotion.matches) return;
+    sizeBurstCanvas();
+    const palette = ['#d7be83', '#f2e2b8', '#a8843f', '#ffffff', '#8c2d45', '#e9c87a'];
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 2.2 + Math.random() * 6.4;
+      burstParticles.push({
+        x: originX,
+        y: originY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 2.0,
+        size: 1.8 + Math.random() * 3.8,
+        alpha: 1,
+        decay: 0.014 + Math.random() * 0.016,
+        color: palette[Math.floor(Math.random() * palette.length)]
+      });
+    }
+    if (!burstRaf) {
+      const step = () => {
+        bCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        burstParticles = burstParticles.filter((p) => p.alpha > 0.02);
+        for (const p of burstParticles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.11;
+          p.vx *= 0.985;
+          p.alpha -= p.decay;
+          bCtx.globalAlpha = Math.max(0, p.alpha);
+          bCtx.fillStyle = p.color;
+          bCtx.beginPath();
+          bCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          bCtx.fill();
+        }
+        bCtx.globalAlpha = 1;
+        if (burstParticles.length > 0) {
+          burstRaf = requestAnimationFrame(step);
+        } else {
+          burstRaf = null;
+          bCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+      };
+      burstRaf = requestAnimationFrame(step);
+    }
   }
 
   /* -------------------------------------------------------------------
@@ -39,6 +100,11 @@
      ------------------------------------------------------------------- */
   function openInvitation() {
     if (!cover || cover.hidden) return;
+    const rect = openBtn?.getBoundingClientRect();
+    if (rect) {
+      triggerGoldBurst(rect.left + rect.width / 2, rect.top + 46, 56);
+    }
+
     cover.classList.add('is-opening');
     body.classList.remove('cover-active');
     body.classList.add('is-open');
@@ -54,10 +120,10 @@
     if (anims.length > 0) {
       Promise.race([
         Promise.allSettled(anims.map((a) => a.finished)),
-        new Promise((resolve) => setTimeout(resolve, 1150))
+        new Promise((resolve) => setTimeout(resolve, 1250))
       ]).then(finish);
     } else {
-      setTimeout(finish, prefersReducedMotion.matches ? 260 : 950);
+      setTimeout(finish, prefersReducedMotion.matches ? 260 : 1050);
     }
   }
 
@@ -75,8 +141,33 @@
   replayBtn?.addEventListener('click', replayCover);
 
   /* -------------------------------------------------------------------
-     STICKY HEADER ELEVATION & SCROLL PROGRESS FALLBACK
+     SUBTLE 3D TILT ON POINTER-CAPABLE DESKTOP DEVICES
      ------------------------------------------------------------------- */
+  if (supportsFineHover.matches && !prefersReducedMotion.matches) {
+    document.querySelectorAll('[data-tilt]').forEach((card) => {
+      let raf = null;
+      card.addEventListener('pointermove', (e) => {
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          const rx = (-py * 5.5).toFixed(2);
+          const ry = (px * 6.5).toFixed(2);
+          card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+        });
+      });
+      card.addEventListener('pointerleave', () => {
+        if (raf) cancelAnimationFrame(raf);
+        card.style.transform = '';
+      });
+    });
+  }
+
+  /* -------------------------------------------------------------------
+     STICKY HEADER ELEVATION, SCROLL PROGRESS & TIMELINE FALLBACK
+     ------------------------------------------------------------------- */
+  const timeline = document.getElementById('wedding-timeline');
   function onScroll() {
     const y = window.scrollY;
     header?.classList.toggle('is-scrolled', y > 24);
@@ -84,16 +175,53 @@
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       document.documentElement.style.setProperty('--scroll-progress', String(Math.min(1, y / maxScroll)));
     }
+    if (!supportsViewTimeline && timeline && !prefersReducedMotion.matches) {
+      const r = timeline.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const pct = Math.min(1, Math.max(0, (vh * 0.72 - r.top) / Math.max(1, r.height * 0.85)));
+      timeline.style.setProperty('--timeline-progress', String(pct));
+    }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
   /* -------------------------------------------------------------------
-     SCROLL REVEAL FALLBACK (for browsers without animation-timeline: view())
+     ACTIVE NAV SECTION HIGHLIGHTING
+     ------------------------------------------------------------------- */
+  const navLinks = [...document.querySelectorAll('.site-nav a[data-nav]')];
+  const sectionMap = new Map();
+  navLinks.forEach((a) => {
+    const id = a.getAttribute('href')?.slice(1);
+    const sec = id ? document.getElementById(id) : null;
+    if (sec) sectionMap.set(sec, a);
+  });
+
+  if (sectionMap.size > 0) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            navLinks.forEach((l) => l.removeAttribute('aria-current'));
+            const active = sectionMap.get(entry.target);
+            if (active) active.setAttribute('aria-current', 'true');
+          }
+        }
+      },
+      { rootMargin: '-38% 0px -52% 0px', threshold: 0 }
+    );
+    sectionMap.forEach((_, sec) => navObserver.observe(sec));
+  }
+
+  /* -------------------------------------------------------------------
+     SCROLL REVEAL FALLBACK (browsers without animation-timeline: view())
      ------------------------------------------------------------------- */
   if (!supportsViewTimeline && !prefersReducedMotion.matches) {
-    const targets = document.querySelectorAll('.reveal-up');
-    targets.forEach((el) => el.classList.add('reveal-fallback'));
+    const targets = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-bloom, .reveal-clip');
+    targets.forEach((el) => {
+      el.classList.add('reveal-fallback');
+      if (el.classList.contains('reveal-left')) el.classList.add('is-left');
+      if (el.classList.contains('reveal-right')) el.classList.add('is-right');
+    });
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -104,14 +232,15 @@
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
     );
     targets.forEach((el) => io.observe(el));
   }
 
   /* -------------------------------------------------------------------
-     ANTIQUE GOLD FOIL SCRATCH CARD + GOLD DUST SPARKLE BURST
+     ANTIQUE GOLD FOIL SCRATCH CARD + SPARKLE BURST
      ------------------------------------------------------------------- */
+  const scratchCard = document.getElementById('scratch-card');
   const scratchCanvas = document.getElementById('scratch-canvas');
   const sparkleCanvas = document.getElementById('sparkle-canvas');
   const revealBtn = document.getElementById('reveal-btn');
@@ -120,8 +249,6 @@
   let scratchCtx = null;
   let scratching = false;
   let foilRevealed = false;
-  let foilW = 0;
-  let foilH = 0;
 
   function initScratchFoil() {
     if (!scratchCanvas || foilRevealed) return;
@@ -129,60 +256,58 @@
     if (rect.width === 0 || rect.height === 0) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    foilW = rect.width;
-    foilH = rect.height;
-    scratchCanvas.width = Math.round(foilW * dpr);
-    scratchCanvas.height = Math.round(foilH * dpr);
+    const w = rect.width;
+    const h = rect.height;
+    scratchCanvas.width = Math.round(w * dpr);
+    scratchCanvas.height = Math.round(h * dpr);
 
     scratchCtx = scratchCanvas.getContext('2d');
     if (!scratchCtx) return;
     scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     scratchCtx.globalCompositeOperation = 'source-over';
 
-    // Brushed antique gold leaf gradient
-    const grad = scratchCtx.createLinearGradient(0, 0, foilW, foilH);
+    const grad = scratchCtx.createLinearGradient(0, 0, w, h);
     grad.addColorStop(0, '#9d7632');
-    grad.addColorStop(0.22, '#d8bc78');
-    grad.addColorStop(0.45, '#f2dfab');
+    grad.addColorStop(0.24, '#d8bc78');
+    grad.addColorStop(0.46, '#f4e3b2');
     grad.addColorStop(0.68, '#be9647');
     grad.addColorStop(0.88, '#e3ca8a');
     grad.addColorStop(1, '#966f2c');
     scratchCtx.fillStyle = grad;
-    scratchCtx.fillRect(0, 0, foilW, foilH);
+    scratchCtx.fillRect(0, 0, w, h);
 
-    // Subtle diagonal metallic brush shimmer lines
+    // Fine metallic brushed lines
     scratchCtx.save();
-    scratchCtx.strokeStyle = 'rgba(255, 248, 224, 0.22)';
+    scratchCtx.strokeStyle = 'rgba(255, 248, 224, 0.24)';
     scratchCtx.lineWidth = 1;
-    for (let i = -foilH; i < foilW + foilH; i += 7) {
+    for (let i = -h; i < w + h; i += 7) {
       scratchCtx.beginPath();
       scratchCtx.moveTo(i, 0);
-      scratchCtx.lineTo(i - foilH * 0.45, foilH);
+      scratchCtx.lineTo(i - h * 0.45, h);
       scratchCtx.stroke();
     }
     scratchCtx.restore();
 
-    // Inner delicate engraved border
-    scratchCtx.strokeStyle = 'rgba(92, 22, 39, 0.25)';
+    scratchCtx.strokeStyle = 'rgba(92, 22, 39, 0.28)';
     scratchCtx.lineWidth = 1;
-    scratchCtx.strokeRect(12, 12, foilW - 24, foilH - 24);
+    scratchCtx.strokeRect(12, 12, w - 24, h - 24);
 
-    // Engraved prompt text on the gold foil
-    scratchCtx.fillStyle = 'rgba(72, 46, 12, 0.78)';
+    scratchCtx.fillStyle = 'rgba(72, 46, 12, 0.82)';
     scratchCtx.textAlign = 'center';
     scratchCtx.textBaseline = 'middle';
     scratchCtx.font = '600 13px "Cormorant Garamond", Georgia, serif';
-    scratchCtx.fillText('✦  SAVE THE DATE  ✦', foilW / 2, foilH / 2 - 22);
+    scratchCtx.fillText('✦  SAVE THE DATE  ✦', w / 2, h / 2 - 22);
     scratchCtx.font = 'italic 26px "Cormorant Garamond", Georgia, serif';
-    scratchCtx.fillText('Scratch to reveal', foilW / 2, foilH / 2 + 12);
+    scratchCtx.fillText('Scratch to reveal', w / 2, h / 2 + 12);
 
     scratchCtx.globalCompositeOperation = 'destination-out';
     scratchCanvas.classList.remove('is-revealed');
+    scratchCard?.classList.remove('is-cleared');
     if (revealBtn) revealBtn.hidden = false;
     if (resetFoilBtn) resetFoilBtn.hidden = true;
   }
 
-  function launchSparkles() {
+  function launchCardSparkles() {
     if (!sparkleCanvas || prefersReducedMotion.matches) return;
     const rect = sparkleCanvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -195,15 +320,15 @@
     const cx = rect.width / 2;
     const cy = rect.height / 2;
     const colors = ['#d7be83', '#f2e2b8', '#a8843f', '#ffffff', '#8c2d45'];
-    const particles = Array.from({ length: 42 }, () => {
+    const particles = Array.from({ length: 50 }, () => {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 1.6 + Math.random() * 4.4;
+      const speed = 1.6 + Math.random() * 5;
       return {
-        x: cx + (Math.random() - 0.5) * 60,
-        y: cy + (Math.random() - 0.5) * 30,
+        x: cx + (Math.random() - 0.5) * 70,
+        y: cy + (Math.random() - 0.5) * 32,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 1.2,
-        r: 1.5 + Math.random() * 2.8,
+        vy: Math.sin(angle) * speed - 1.4,
+        r: 1.6 + Math.random() * 3,
         alpha: 1,
         color: colors[Math.floor(Math.random() * colors.length)]
       };
@@ -216,8 +341,8 @@
       for (const p of particles) {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.08;
-        p.alpha -= 0.022;
+        p.vy += 0.085;
+        p.alpha -= 0.02;
         if (p.alpha > 0) {
           alive = true;
           ctx.globalAlpha = p.alpha;
@@ -229,7 +354,7 @@
       }
       ctx.globalAlpha = 1;
       frame++;
-      if (alive && frame < 90) {
+      if (alive && frame < 100) {
         requestAnimationFrame(step);
       } else {
         ctx.clearRect(0, 0, rect.width, rect.height);
@@ -242,9 +367,10 @@
     if (foilRevealed) return;
     foilRevealed = true;
     scratchCanvas?.classList.add('is-revealed');
+    scratchCard?.classList.add('is-cleared');
     if (revealBtn) revealBtn.hidden = true;
     if (resetFoilBtn) resetFoilBtn.hidden = false;
-    launchSparkles();
+    launchCardSparkles();
     showToast('Sunday, 24 January 2027 · 10:30 A.M.');
   }
 
@@ -256,10 +382,8 @@
   function scratchAt(e) {
     if (!scratching || foilRevealed || !scratchCtx || !scratchCanvas) return;
     const rect = scratchCanvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
     scratchCtx.beginPath();
-    scratchCtx.arc(x, y, 26, 0, Math.PI * 2);
+    scratchCtx.arc(e.clientX - rect.left, e.clientY - rect.top, 28, 0, Math.PI * 2);
     scratchCtx.fill();
   }
 
@@ -270,14 +394,11 @@
     const pixels = scratchCtx.getImageData(0, 0, width, height).data;
     let cleared = 0;
     let total = 0;
-    // Sample every 16th pixel's alpha channel
     for (let i = 3; i < pixels.length; i += 64) {
       total++;
       if (pixels[i] < 100) cleared++;
     }
-    if (total > 0 && cleared / total > 0.38) {
-      revealDate();
-    }
+    if (total > 0 && cleared / total > 0.36) revealDate();
   }
 
   scratchCanvas?.addEventListener('pointerdown', (e) => {
@@ -292,34 +413,29 @@
     scratching = false;
     checkClearedRatio();
   });
-  scratchCanvas?.addEventListener('pointercancel', () => {
-    scratching = false;
-  });
+  scratchCanvas?.addEventListener('pointercancel', () => { scratching = false; });
 
   revealBtn?.addEventListener('click', revealDate);
   resetFoilBtn?.addEventListener('click', resetFoil);
 
-  // Redraw scratch foil once Cormorant Garamond finishes loading so engraved text matches
   document.fonts?.ready?.then(() => {
     if (!foilRevealed && !body.classList.contains('cover-active')) {
       initScratchFoil();
     }
   });
 
-  // Re-initialize scratch foil cleanly on orientation/resize if still unscratched
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      if (!foilRevealed && !body.classList.contains('cover-active')) {
-        initScratchFoil();
-      }
+      if (!foilRevealed && !body.classList.contains('cover-active')) initScratchFoil();
       sizePetalsCanvas();
+      sizeBurstCanvas();
     }, 200);
   });
 
   /* -------------------------------------------------------------------
-     LIVE COUNTDOWN
+     LIVE COUNTDOWN WITH SUBTLE DIGIT TICK-POP
      ------------------------------------------------------------------- */
   const targetTime = new Date(WEDDING_ISO).getTime();
   const cdDays = document.getElementById('cd-days');
@@ -329,32 +445,62 @@
   const cdGrid = document.getElementById('countdown-grid');
   const cdDone = document.getElementById('countdown-done');
   const cdHeading = document.getElementById('countdown-heading');
-
   const pad = (n) => String(n).padStart(2, '0');
+
+  function setDigit(el, value) {
+    if (!el || el.textContent === value) return;
+    el.textContent = value;
+    if (!prefersReducedMotion.matches) {
+      el.classList.remove('tick-pop');
+      void el.offsetWidth;
+      el.classList.add('tick-pop');
+    }
+  }
 
   function updateCountdown() {
     const diff = Math.floor((targetTime - Date.now()) / 1000);
     if (diff <= 0) {
-      if (cdHeading) cdHeading.textContent = 'With Gratitude';
+      if (cdHeading) cdHeading.innerHTML = '<span>With Gratitude</span>';
       if (cdGrid) cdGrid.hidden = true;
       if (cdDone) cdDone.hidden = false;
       return;
     }
-    const days = Math.floor(diff / 86400);
-    const hours = Math.floor((diff % 86400) / 3600);
-    const minutes = Math.floor((diff % 3600) / 60);
-    const seconds = diff % 60;
-
-    if (cdDays) cdDays.textContent = String(days);
-    if (cdHours) cdHours.textContent = pad(hours);
-    if (cdMinutes) cdMinutes.textContent = pad(minutes);
-    if (cdSeconds) cdSeconds.textContent = pad(seconds);
+    setDigit(cdDays, String(Math.floor(diff / 86400)));
+    setDigit(cdHours, pad(Math.floor((diff % 86400) / 3600)));
+    setDigit(cdMinutes, pad(Math.floor((diff % 3600) / 60)));
+    setDigit(cdSeconds, pad(diff % 60));
   }
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
   /* -------------------------------------------------------------------
-     ADD TO CALENDAR (.ics file download)
+     INTERACTIVE BLESSING CHIPS + WHATSAPP PREFILL
+     ------------------------------------------------------------------- */
+  const blessingChips = document.querySelectorAll('.blessing-chip');
+  const blessingFeedback = document.getElementById('blessing-feedback');
+  const waWishLink = document.getElementById('whatsapp-wish-link');
+
+  blessingChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      blessingChips.forEach((c) => c.classList.remove('is-chosen'));
+      chip.classList.add('is-chosen');
+      const wish = chip.getAttribute('data-wish') || '';
+      const r = chip.getBoundingClientRect();
+      triggerGoldBurst(r.left + r.width / 2, r.top + r.height / 2, 28);
+
+      if (blessingFeedback) {
+        blessingFeedback.textContent = `“${wish}” — Thank you for your prayers!`;
+        blessingFeedback.hidden = false;
+      }
+      if (waWishLink) {
+        const msg = `${wish}\n\n— Sent from the wedding invitation of Issack Navin & Joy Prasanna (24 Jan 2027)`;
+        waWishLink.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      }
+    });
+  });
+
+  /* -------------------------------------------------------------------
+     ADD TO CALENDAR (.ics download)
      ------------------------------------------------------------------- */
   document.getElementById('calendar-btn')?.addEventListener('click', () => {
     const ics = [
@@ -366,7 +512,6 @@
       'BEGIN:VEVENT',
       'UID:navin-joy-wedding-20270124@manapparai',
       'DTSTAMP:20261224T000000Z',
-      // 10:30 A.M. IST = 05:00 UTC, 3-hour block covering Mass & Reception start
       'DTSTART:20270124T050000Z',
       'DTEND:20270124T083000Z',
       'SUMMARY:Holy Matrimony — Issack Navin & Joy Prasanna',
@@ -389,7 +534,7 @@
   });
 
   /* -------------------------------------------------------------------
-     COPY ADDRESS & SHARE INVITATION
+     COPY ADDRESS, WHATSAPP SHARE & NATIVE SHARE
      ------------------------------------------------------------------- */
   async function copyText(text, successMsg) {
     try {
@@ -411,8 +556,18 @@
   document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const value = btn.getAttribute('data-copy');
-      if (value) copyText(value, 'Address copied to clipboard');
+      if (value) copyText(value, 'Address & map link copied');
     });
+  });
+
+  document.getElementById('whatsapp-share-btn')?.addEventListener('click', () => {
+    const inviteText =
+      '✝ With the blessings of God and our families, we cordially invite you to the Holy Matrimony of Er. Issack Navin J. & Dr. Joy Prasanna J.\n\n' +
+      'Sunday, 24 January 2027 · Nuptial Mass at 10:30 A.M.\n' +
+      'Our Lady of Lourdes Church, Manapparai\n' +
+      'Reception at RMANS Mahal, Pothamettupatty\n\n' +
+      window.location.href;
+    window.open(`https://wa.me/?text=${encodeURIComponent(inviteText)}`, '_blank', 'noopener,noreferrer');
   });
 
   document.getElementById('share-btn')?.addEventListener('click', async () => {
@@ -425,7 +580,7 @@
       try {
         await navigator.share(shareData);
       } catch {
-        // User cancelled share sheet
+        // cancelled
       }
     } else {
       copyText(window.location.href, 'Invitation link copied to clipboard');
@@ -478,9 +633,7 @@
       m.x += m.vx + Math.sin(m.phase) * 0.14;
       m.y += m.vy;
 
-      if (m.y < -16) {
-        Object.assign(m, createMote(false));
-      }
+      if (m.y < -16) Object.assign(m, createMote(false));
       if (m.x > vw + 16) m.x = -12;
       if (m.x < -16) m.x = vw + 12;
 
@@ -514,7 +667,7 @@
 
   if (petalsCanvas && pCtx) {
     sizePetalsCanvas();
-    const count = window.innerWidth < 600 ? 16 : 26;
+    const count = window.innerWidth < 600 ? 15 : 24;
     motes = Array.from({ length: count }, () => createMote(true));
     syncPetalsState();
 
