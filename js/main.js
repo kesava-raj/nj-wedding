@@ -474,11 +474,10 @@
   setInterval(updateCountdown, 1000);
 
   /* -------------------------------------------------------------------
-     INTERACTIVE BLESSING CHIPS + WHATSAPP PREFILL
+     INTERACTIVE BLESSING CHIPS
      ------------------------------------------------------------------- */
   const blessingChips = document.querySelectorAll('.blessing-chip');
   const blessingFeedback = document.getElementById('blessing-feedback');
-  const waWishLink = document.getElementById('whatsapp-wish-link');
 
   blessingChips.forEach((chip) => {
     chip.addEventListener('click', () => {
@@ -491,10 +490,6 @@
       if (blessingFeedback) {
         blessingFeedback.textContent = `“${wish}” — Thank you for your prayers!`;
         blessingFeedback.hidden = false;
-      }
-      if (waWishLink) {
-        const msg = `${wish}\n\n— Sent from the wedding invitation of Issack Navin & Joy Prasanna (24 Jan 2027)`;
-        waWishLink.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
       }
     });
   });
