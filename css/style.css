@@ -1817,11 +1817,12 @@ body.cover-active .site-header {
 
 .timeline-rail {
   position: absolute;
-  top: 0.6rem;
-  bottom: 0.6rem;
+  top: 1.75rem;
+  bottom: 1.75rem;
   left: 6.85rem;
+  transform: translateX(-50%);
   width: 2px;
-  background: rgba(168, 132, 63, 0.22);
+  background: rgba(180, 144, 79, 0.24);
   overflow: hidden;
   border-radius: 999px;
 }
@@ -1896,9 +1897,14 @@ body.cover-active .site-header {
 }
 
 @media (max-width: 520px) {
-  .timeline-rail { left: 0.5rem; }
+  .timeline-rail {
+    left: 6px;
+    top: 1.725rem;
+    bottom: 1.75rem;
+    transform: translateX(-50%);
+  }
   .timeline-item {
-    grid-template-columns: 1.45rem 1fr;
+    grid-template-columns: 1.6rem 1fr;
     gap: 0.12rem 0.55rem;
   }
   .timeline-marker {
