@@ -1302,98 +1302,107 @@ body.cover-active .site-header {
 
 .church-showcase {
   position: relative;
-  max-width: min(28rem, 86vw);
-  margin: clamp(1.2rem, 3vw, 2rem) auto clamp(1.8rem, 4.5vw, 2.8rem);
-  --hero-glow: 0.25;
+  max-width: min(27rem, 84vw);
+  margin: clamp(2.6rem, 6vw, 4rem) auto clamp(2rem, 4.5vw, 3rem);
+  perspective: 1200px;
+  --hero-glow: 0.28;
+  --scene-rx: 0deg;
+  --scene-ry: 0deg;
+  --scene-px: 0px;
+  --scene-py: 0px;
 }
 
-.church-showcase .art-mat--arch {
+.scene-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--scene-rx)) rotateY(var(--scene-ry));
+  transition: transform 0.22s ease-out;
+}
+
+.hero-plate-3d {
   position: relative;
   z-index: 2;
+  transform: translateZ(18px);
 }
 
 .church-showcase .art-caption {
   position: relative;
   z-index: 2;
+  margin-top: 1.15rem;
 }
 
 /* =====================================================================
-   SACRED GOLDEN-HOUR SUN, GOD-RAYS, ANGELS & SOARING DOVES (HERO)
-   Scroll-linked via --hero-glow (0 → 1) — smooth 60fps on iOS & desktop
+   3D INTERACTIVE RENAISSANCE ANGELS, PEACE DOVES & GOLDEN SUNLIGHT
+   Real oil paintings seamlessly blended (multiply) + multi-plane 3D depth
    ===================================================================== */
 .celestial-sky {
   position: absolute;
-  inset: -4.2rem -4.8rem 2.2rem -4.8rem;
+  inset: -1.8rem -8rem 0 -8rem;
   z-index: 1;
   pointer-events: none;
-  overflow: visible;
+  transform-style: preserve-3d;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 900px) {
   .celestial-sky {
-    inset: -2.8rem -2rem 2rem -2rem;
+    inset: -1.4rem -4.5rem 0 -4.5rem;
   }
 }
 
-/* Rising radiant golden sun halo behind the church spire */
+@media (max-width: 600px) {
+  .celestial-sky {
+    inset: -1.2rem -2rem 0 -2rem;
+  }
+}
+
+/* Deep Z: Rising radiant golden sun halo behind the church spire */
 .sun-orb {
   position: absolute;
-  top: 4%;
+  top: -14%;
   left: 50%;
-  width: clamp(14rem, 58vw, 26rem);
+  width: clamp(16rem, 60vw, 29rem);
   aspect-ratio: 1;
   border-radius: 50%;
   transform:
-    translate(-50%, calc(14px - var(--hero-glow) * 34px))
-    scale(calc(0.84 + var(--hero-glow) * 0.42));
-  opacity: calc(0.32 + var(--hero-glow) * 0.62);
+    translate3d(calc(-50% - var(--scene-px) * 0.5), calc(20px - var(--hero-glow) * 38px - var(--scene-py) * 0.5), -68px)
+    scale(calc(0.86 + var(--hero-glow) * 0.42));
+  opacity: calc(0.36 + var(--hero-glow) * 0.6);
   background: radial-gradient(
     circle,
-    rgba(255, 246, 208, 0.96) 0%,
+    rgba(255, 246, 206, 0.96) 0%,
     rgba(244, 211, 134, 0.62) 26%,
     rgba(222, 178, 96, 0.24) 54%,
     transparent 76%
   );
   filter: blur(8px);
   will-change: transform, opacity;
-  transition: opacity 0.2s linear;
 }
 
 /* Crepuscular golden god-rays fanning above the spire */
 .sun-rays {
   position: absolute;
-  top: -12%;
+  top: -28%;
   left: 50%;
-  width: clamp(22rem, 88vw, 40rem);
+  width: clamp(24rem, 92vw, 44rem);
   aspect-ratio: 1;
   border-radius: 50%;
   transform:
-    translate(-50%, calc(8px - var(--hero-glow) * 20px))
-    rotate(calc(var(--hero-glow) * 26deg))
-    scale(calc(0.88 + var(--hero-glow) * 0.24));
+    translate3d(calc(-50% - var(--scene-px) * 0.35), calc(10px - var(--hero-glow) * 22px - var(--scene-py) * 0.35), -74px)
+    rotate(calc(var(--hero-glow) * 24deg))
+    scale(calc(0.9 + var(--hero-glow) * 0.24));
   opacity: calc(0.18 + var(--hero-glow) * 0.56);
   background: repeating-conic-gradient(
     from 0deg,
-    rgba(242, 208, 128, 0.55) 0deg 6deg,
+    rgba(240, 204, 120, 0.52) 0deg 6deg,
     transparent 6deg 24deg
   );
-  -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.9) 12%, rgba(0,0,0,0.45) 45%, transparent 72%);
-  mask-image: radial-gradient(circle, rgba(0,0,0,0.9) 12%, rgba(0,0,0,0.45) 45%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 12%, rgba(0, 0, 0, 0.42) 45%, transparent 72%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 12%, rgba(0, 0, 0, 0.42) 45%, transparent 72%);
   filter: blur(1.5px);
   will-change: transform, opacity;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  body:not(.petals-paused) .sun-rays {
-    animation: rays-breathe 14s ease-in-out infinite alternate;
-  }
-  @keyframes rays-breathe {
-    from { filter: blur(1.5px) brightness(0.95); }
-    to { filter: blur(2px) brightness(1.12); }
-  }
-}
-
-/* Warm golden sunflare shining right across the painted sky on scroll */
+/* Warm golden sunflare blooming across the painted church sky on scroll */
 .painting-sunflare {
   position: absolute;
   inset: 0;
@@ -1406,174 +1415,172 @@ body.cover-active .site-header {
   will-change: opacity;
 }
 
-/* Ethereal antique-gold herald angels hovering beside the church arch */
-.celestial-angel {
+/* Mid Z: Classical Renaissance oil-painted winged angels flanking the church arch */
+.angel-layer {
   position: absolute;
-  width: clamp(4.2rem, 16vw, 7.6rem);
-  height: auto;
+  width: clamp(6.6rem, 21vw, 12.2rem);
+  aspect-ratio: 1;
   z-index: 3;
-  filter: drop-shadow(0 0 10px rgba(244, 211, 134, 0.55));
-  opacity: calc(0.45 + var(--hero-glow) * 0.52);
   will-change: transform, opacity;
+  filter: drop-shadow(0 16px 26px rgba(96, 70, 32, 0.14));
 }
 
-.celestial-angel--left {
-  top: 2%;
+.angel-layer--left {
+  top: 10%;
   left: -4%;
+  opacity: calc(0.72 + var(--hero-glow) * 0.28);
   transform:
-    translate(
-      calc(-14px + var(--hero-glow) * 18px),
-      calc(18px - var(--hero-glow) * 28px)
+    translate3d(
+      calc(-14px + var(--hero-glow) * 18px + var(--scene-px) * 0.9),
+      calc(22px - var(--hero-glow) * 34px + var(--scene-py) * 0.9),
+      -10px
     )
-    rotate(calc(-6deg + var(--hero-glow) * 5deg));
+    rotateY(calc(12deg - var(--hero-glow) * 8deg))
+    rotate(calc(-4deg + var(--hero-glow) * 3deg));
 }
 
-.celestial-angel--right {
-  top: 2%;
+.angel-layer--right {
+  top: 10%;
   right: -4%;
+  opacity: calc(0.72 + var(--hero-glow) * 0.28);
   transform:
-    translate(
-      calc(14px - var(--hero-glow) * 18px),
-      calc(18px - var(--hero-glow) * 28px)
+    translate3d(
+      calc(14px - var(--hero-glow) * 18px + var(--scene-px) * 0.9),
+      calc(22px - var(--hero-glow) * 34px + var(--scene-py) * 0.9),
+      -10px
     )
-    rotate(calc(6deg - var(--hero-glow) * 5deg));
+    rotateY(calc(-12deg + var(--hero-glow) * 8deg))
+    rotate(calc(4deg - var(--hero-glow) * 3deg));
 }
 
-@media (max-width: 560px) {
-  .celestial-angel {
-    width: clamp(3.3rem, 15vw, 4.4rem);
-  }
-  .celestial-angel--left {
-    top: -1%;
-    left: -1%;
-  }
-  .celestial-angel--right {
-    top: -1%;
-    right: -1%;
-  }
-}
-
-/* Soaring white doves & distant silhouette birds around the spire */
-.sky-dove {
-  position: absolute;
-  z-index: 4;
-  height: auto;
+.painted-angel {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Pure alabaster ground vanishes seamlessly into the ivory site & golden rays */
+  mix-blend-mode: multiply;
+  filter: brightness(1.045) contrast(1.03);
   pointer-events: none;
-  filter: drop-shadow(0 3px 6px rgba(138, 102, 46, 0.2));
+}
+
+@media (max-width: 600px) {
+  .church-showcase {
+    max-width: min(19.5rem, 78vw);
+    margin-top: 2.2rem;
+  }
+  .angel-layer {
+    width: clamp(5.2rem, 23vw, 6.8rem);
+  }
+  .angel-layer--left {
+    top: 14%;
+    left: -10%;
+  }
+  .angel-layer--right {
+    top: 14%;
+    right: -10%;
+  }
+}
+
+/* Foreground Z: Oil-painted soaring white peace doves floating in 3D IN FRONT of the arch */
+.dove-layer {
+  position: absolute;
+  z-index: 6;
+  width: clamp(3.6rem, 12vw, 6.4rem);
+  aspect-ratio: 4 / 3;
+  pointer-events: none;
   will-change: transform, opacity;
+  filter: drop-shadow(0 12px 20px rgba(74, 56, 30, 0.16));
 }
 
-.sky-dove--1 {
-  width: clamp(2rem, 7vw, 3.2rem);
-  top: -2%;
-  left: 20%;
-  opacity: calc(0.65 + var(--hero-glow) * 0.35);
-  transform: translate(calc(var(--hero-glow) * -32px), calc(var(--hero-glow) * -30px)) rotate(-12deg);
+.dove-layer--left {
+  top: 4%;
+  left: -12%;
+  opacity: calc(0.84 + var(--hero-glow) * 0.16);
+  transform:
+    translate3d(
+      calc(var(--hero-glow) * 18px + var(--scene-px) * 1.9),
+      calc(var(--hero-glow) * -28px + var(--scene-py) * 1.8),
+      64px
+    )
+    rotate(calc(-8deg + var(--hero-glow) * 10deg));
 }
 
-.sky-dove--2 {
-  width: clamp(1.85rem, 6.4vw, 2.85rem);
-  top: 6%;
-  right: 18%;
-  opacity: calc(0.62 + var(--hero-glow) * 0.38);
-  transform: translate(calc(var(--hero-glow) * 34px), calc(var(--hero-glow) * -26px)) rotate(10deg);
+.dove-layer--right {
+  top: 38%;
+  right: -13%;
+  width: clamp(3.2rem, 10.5vw, 5.6rem);
+  opacity: calc(0.82 + var(--hero-glow) * 0.18);
+  transform:
+    translate3d(
+      calc(var(--hero-glow) * -20px + var(--scene-px) * 1.7),
+      calc(var(--hero-glow) * -22px + var(--scene-py) * 1.6),
+      72px
+    )
+    rotate(calc(8deg - var(--hero-glow) * 9deg));
 }
 
-.sky-dove--3 {
-  width: clamp(1.1rem, 3.5vw, 1.7rem);
-  top: -6%;
-  left: 44%;
-  opacity: calc(0.45 + var(--hero-glow) * 0.45);
-  transform: translate(calc(var(--hero-glow) * 20px), calc(var(--hero-glow) * -38px));
+.painted-dove {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: brightness(1.035) contrast(1.05);
 }
 
-.sky-dove--4 {
-  width: clamp(0.95rem, 3vw, 1.45rem);
-  top: 16%;
-  left: 6%;
-  opacity: calc(0.38 + var(--hero-glow) * 0.45);
-  transform: translate(calc(var(--hero-glow) * -24px), calc(var(--hero-glow) * -22px)) rotate(-8deg);
+.painted-dove--flip {
+  transform: scaleX(-1);
 }
 
-.sky-dove--5 {
-  width: clamp(0.9rem, 2.8vw, 1.35rem);
-  top: 18%;
-  right: 7%;
-  opacity: calc(0.36 + var(--hero-glow) * 0.45);
-  transform: translate(calc(var(--hero-glow) * 26px), calc(var(--hero-glow) * -24px)) rotate(8deg);
+@media (max-width: 600px) {
+  .dove-layer--left {
+    width: clamp(3rem, 14vw, 4rem);
+    top: -1%;
+    left: -8%;
+  }
+  .dove-layer--right {
+    width: clamp(2.8rem, 13vw, 3.6rem);
+    top: 44%;
+    right: -8%;
+  }
 }
 
-/* Delicate distant birds gliding inside the painted sky itself */
-.painting-birds {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.mini-bird {
-  position: absolute;
-  width: 22px;
-  height: auto;
-  opacity: 0.72;
-}
-
-.mini-bird--1 {
-  top: 14%;
-  left: -10%;
-}
-
-.mini-bird--2 {
-  top: 20%;
-  left: -18%;
-  width: 16px;
-  opacity: 0.55;
-}
-
+/* Gentle continuous ambient floating motion (GPU compositor only) */
 @media (prefers-reduced-motion: no-preference) {
-  body:not(.petals-paused) .sky-dove--1 {
-    animation: dove-bob-1 4.2s ease-in-out infinite alternate;
+  body:not(.petals-paused) .sun-rays {
+    animation: rays-breathe 14s ease-in-out infinite alternate;
   }
-  body:not(.petals-paused) .sky-dove--2 {
-    animation: dove-bob-2 4.8s ease-in-out infinite alternate;
+  body:not(.petals-paused) .angel-layer--left {
+    animation: angel-drift-l 5.6s ease-in-out infinite alternate;
   }
-  body:not(.petals-paused) .celestial-angel--left {
-    animation: angel-hover-l 5.6s ease-in-out infinite alternate;
+  body:not(.petals-paused) .angel-layer--right {
+    animation: angel-drift-r 6.4s ease-in-out infinite alternate;
   }
-  body:not(.petals-paused) .celestial-angel--right {
-    animation: angel-hover-r 6.2s ease-in-out infinite alternate;
+  body:not(.petals-paused) .dove-layer--left {
+    animation: dove-glide-l 4.4s ease-in-out infinite alternate;
   }
-  body:not(.petals-paused) .mini-bird--1 {
-    animation: bird-glide 20s linear infinite;
-  }
-  body:not(.petals-paused) .mini-bird--2 {
-    animation: bird-glide 26s linear 4s infinite;
+  body:not(.petals-paused) .dove-layer--right {
+    animation: dove-glide-r 5s ease-in-out infinite alternate;
   }
 
-  @keyframes dove-bob-1 {
-    from { translate: 0 0; scale: 1 1; }
-    to { translate: 0 -10px; scale: 1 0.84; }
+  @keyframes rays-breathe {
+    from { filter: blur(1.5px) brightness(0.95); }
+    to { filter: blur(2px) brightness(1.12); }
   }
-  @keyframes dove-bob-2 {
-    from { translate: 0 0; scale: 1 1; }
-    to { translate: 0 -12px; scale: 1 0.82; }
-  }
-  @keyframes angel-hover-l {
+  @keyframes angel-drift-l {
     from { translate: 0 0; }
-    to { translate: 0 -9px; }
+    to { translate: 0 -10px; }
   }
-  @keyframes angel-hover-r {
+  @keyframes angel-drift-r {
     from { translate: 0 0; }
-    to { translate: 0 -11px; }
+    to { translate: 0 -12px; }
   }
-  @keyframes bird-glide {
-    0% { transform: translateX(0) translateY(0) scaleY(1); opacity: 0; }
-    8% { opacity: 0.72; }
-    25% { transform: translateX(120px) translateY(-10px) scaleY(0.75); }
-    50% { transform: translateX(250px) translateY(-4px) scaleY(1); }
-    75% { transform: translateX(380px) translateY(-14px) scaleY(0.78); }
-    92% { opacity: 0.65; }
-    100% { transform: translateX(520px) translateY(-20px) scaleY(1); opacity: 0; }
+  @keyframes dove-glide-l {
+    from { translate: 0 0; scale: 1 1; }
+    to { translate: 8px -12px; scale: 1.04 0.96; }
+  }
+  @keyframes dove-glide-r {
+    from { translate: 0 0; scale: 1 1; }
+    to { translate: -8px -10px; scale: 1.04 0.96; }
   }
 }
 

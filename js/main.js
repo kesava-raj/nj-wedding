@@ -216,6 +216,42 @@
     churchStage.style.setProperty('--hero-glow', glow.toFixed(3));
   }
 
+  /* Interactive 3D multi-depth parallax on hero church, angels, doves & sun */
+  if (churchStage && !prefersReducedMotion.matches) {
+    const heroSec = document.getElementById('hero') || churchStage;
+    let sceneRaf = null;
+    const setSceneTilt = (nx, ny) => {
+      if (sceneRaf) cancelAnimationFrame(sceneRaf);
+      sceneRaf = requestAnimationFrame(() => {
+        // nx, ny in [-0.5, 0.5]
+        churchStage.style.setProperty('--scene-rx', `${(-ny * 6.5).toFixed(2)}deg`);
+        churchStage.style.setProperty('--scene-ry', `${(nx * 8).toFixed(2)}deg`);
+        churchStage.style.setProperty('--scene-px', `${(nx * 18).toFixed(1)}px`);
+        churchStage.style.setProperty('--scene-py', `${(ny * 14).toFixed(1)}px`);
+      });
+    };
+    if (supportsFineHover.matches) {
+      heroSec.addEventListener('pointermove', (e) => {
+        const r = heroSec.getBoundingClientRect();
+        const nx = Math.max(-0.5, Math.min(0.5, (e.clientX - r.left) / r.width - 0.5));
+        const ny = Math.max(-0.5, Math.min(0.5, (e.clientY - r.top) / r.height - 0.5));
+        setSceneTilt(nx, ny);
+      });
+      heroSec.addEventListener('pointerleave', () => setSceneTilt(0, 0));
+    } else {
+      // Touch drag gently tilts the 3D scene on phones & tablets without blocking scroll
+      churchStage.addEventListener('touchmove', (e) => {
+        const t = e.touches[0];
+        if (!t) return;
+        const r = churchStage.getBoundingClientRect();
+        const nx = Math.max(-0.5, Math.min(0.5, (t.clientX - r.left) / r.width - 0.5));
+        const ny = Math.max(-0.5, Math.min(0.5, (t.clientY - r.top) / r.height - 0.5));
+        setSceneTilt(nx, ny);
+      }, { passive: true });
+      churchStage.addEventListener('touchend', () => setSceneTilt(0, 0), { passive: true });
+    }
+  }
+
   function onScroll() {
     const y = window.scrollY;
     header?.classList.toggle('is-scrolled', y > 24);
