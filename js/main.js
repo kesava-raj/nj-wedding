@@ -148,6 +148,7 @@
       window.scrollTo({ top: 0, behavior: 'auto' });
       cover.classList.add('is-exiting');
       sweepVisible();
+      updateHeroSunlight();
     }, 1520));
 
     // Act 4: clean hide & initialize scratch foil
@@ -199,9 +200,22 @@
   }
 
   /* -------------------------------------------------------------------
-     STICKY HEADER ELEVATION, SCROLL PROGRESS & TIMELINE FALLBACK
+     STICKY HEADER, SCROLL PROGRESS, TIMELINE & HERO SUNLIGHT GLOW
      ------------------------------------------------------------------- */
   const timeline = document.getElementById('wedding-timeline');
+  const churchStage = document.getElementById('church-stage');
+  let glowRaf = null;
+
+  function updateHeroSunlight() {
+    if (!churchStage || prefersReducedMotion.matches) return;
+    const r = churchStage.getBoundingClientRect();
+    const vh = window.innerHeight;
+    // Glow swells warmly from 0.22 (at hero arrival) up to 1.0 (as you scroll past the church)
+    const raw = (vh * 0.88 - r.top) / Math.max(1, r.height * 0.95);
+    const glow = Math.min(1, Math.max(0.18, raw));
+    churchStage.style.setProperty('--hero-glow', glow.toFixed(3));
+  }
+
   function onScroll() {
     const y = window.scrollY;
     header?.classList.toggle('is-scrolled', y > 24);
@@ -215,6 +229,8 @@
       const pct = Math.min(1, Math.max(0, (vh * 0.72 - r.top) / Math.max(1, r.height * 0.85)));
       timeline.style.setProperty('--timeline-progress', String(pct));
     }
+    if (glowRaf) cancelAnimationFrame(glowRaf);
+    glowRaf = requestAnimationFrame(updateHeroSunlight);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

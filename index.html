@@ -164,7 +164,74 @@
         &#2951;&#2993;&#3016;&#2997;&#2985;&#3021; &#2951;&#2979;&#3016;&#2980;&#3021;&#2980;&#2980;&#3016; &#2990;&#2985;&#3007;&#2980;&#2992;&#3021; &#2986;&#3007;&#2992;&#3007;&#2965;&#3021;&#2965;&#3006;&#2980;&#3007;&#2992;&#3009;&#2965;&#3021;&#2965;&#2975;&#3021;&#2975;&#3009;&#2990;&#3021;
       </p>
 
-      <figure class="church-showcase parallax-wrap">
+      <figure id="church-stage" class="church-showcase parallax-wrap">
+        <!-- Sacred golden-hour sky layer: rising sun, god-rays, doves & celestial angels -->
+        <div class="celestial-sky" aria-hidden="true">
+          <div class="sun-rays"></div>
+          <div class="sun-orb"></div>
+
+          <!-- Left delicate winged herald angel (antique gold fresco style) -->
+          <svg class="celestial-angel celestial-angel--left" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="angelGoldL" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f6e6b8"/>
+                <stop offset="55%" stop-color="#c9a45a"/>
+                <stop offset="100%" stop-color="#9e7a39"/>
+              </linearGradient>
+            </defs>
+            <!-- Halo -->
+            <ellipse cx="78" cy="24" rx="11" ry="3.2" stroke="url(#angelGoldL)" stroke-width="1.3" opacity="0.85"/>
+            <!-- Outstretched upper wing -->
+            <path d="M68 48C56 30 34 14 10 12C14 22 24 30 38 35C22 33 11 33 6 38C15 44 29 45 43 44C28 49 18 54 14 60C27 61 42 56 58 52" fill="url(#angelGoldL)" fill-opacity="0.32" stroke="url(#angelGoldL)" stroke-width="1.15" stroke-linejoin="round"/>
+            <!-- Secondary graceful wing feather -->
+            <path d="M68 50C54 44 38 40 24 44C36 52 50 56 64 56" fill="url(#angelGoldL)" fill-opacity="0.24" stroke="url(#angelGoldL)" stroke-width="0.9"/>
+            <!-- Head & flowing robe silhouette -->
+            <circle cx="77" cy="34" r="6.8" fill="url(#angelGoldL)" fill-opacity="0.52" stroke="url(#angelGoldL)" stroke-width="1"/>
+            <path d="M76 41C71 48 64 58 57 74C52 84 44 96 36 104C49 99 63 90 73 79C79 72 86 64 90 54C88 47 83 42 76 41Z" fill="url(#angelGoldL)" fill-opacity="0.38" stroke="url(#angelGoldL)" stroke-width="1.05" stroke-linejoin="round"/>
+            <!-- Graceful raised arms toward the church spire -->
+            <path d="M81 46C89 44 97 41 105 38" stroke="url(#angelGoldL)" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Tiny soft trumpet/blessing line -->
+            <path d="M98 37L112 31" stroke="url(#angelGoldL)" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
+            <path d="M112 31L116 28M112 31L115 35" stroke="url(#angelGoldL)" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+
+          <!-- Right delicate winged herald angel (mirrored gracefully) -->
+          <svg class="celestial-angel celestial-angel--right" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="angelGoldR" x1="120" y1="0" x2="0" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f6e6b8"/>
+                <stop offset="55%" stop-color="#c9a45a"/>
+                <stop offset="100%" stop-color="#9e7a39"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="42" cy="24" rx="11" ry="3.2" stroke="url(#angelGoldR)" stroke-width="1.3" opacity="0.85"/>
+            <path d="M52 48C64 30 86 14 110 12C106 22 96 30 82 35C98 33 109 33 114 38C105 44 91 45 77 44C92 49 102 54 106 60C93 61 78 56 62 52" fill="url(#angelGoldR)" fill-opacity="0.32" stroke="url(#angelGoldR)" stroke-width="1.15" stroke-linejoin="round"/>
+            <path d="M52 50C66 44 82 40 96 44C84 52 70 56 56 56" fill="url(#angelGoldR)" fill-opacity="0.24" stroke="url(#angelGoldR)" stroke-width="0.9"/>
+            <circle cx="43" cy="34" r="6.8" fill="url(#angelGoldR)" fill-opacity="0.52" stroke="url(#angelGoldR)" stroke-width="1"/>
+            <path d="M44 41C49 48 56 58 63 74C68 84 76 96 84 104C71 99 57 90 47 79C41 72 34 64 30 54C32 47 37 42 44 41Z" fill="url(#angelGoldR)" fill-opacity="0.38" stroke="url(#angelGoldR)" stroke-width="1.05" stroke-linejoin="round"/>
+            <path d="M39 46C31 44 23 41 15 38" stroke="url(#angelGoldR)" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M22 37L8 31" stroke="url(#angelGoldR)" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
+            <path d="M8 31L4 28M8 31L5 35" stroke="url(#angelGoldR)" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+
+          <!-- Soaring white doves & distant birds gliding around the spire -->
+          <svg class="sky-dove sky-dove--1" viewBox="0 0 48 26" fill="none">
+            <path d="M24 16C18 8 9 3 2 5C9 10 14 14 20 18C14 19 8 20 4 23C12 22 20 20 24 18C28 20 36 22 44 23C40 20 34 19 28 18C34 14 39 10 46 5C39 3 30 8 24 16Z" fill="#fffdf7" stroke="#b4904f" stroke-width="0.9" stroke-linejoin="round"/>
+          </svg>
+          <svg class="sky-dove sky-dove--2" viewBox="0 0 48 26" fill="none">
+            <path d="M24 16C18 8 9 3 2 5C9 10 14 14 20 18C14 19 8 20 4 23C12 22 20 20 24 18C28 20 36 22 44 23C40 20 34 19 28 18C34 14 39 10 46 5C39 3 30 8 24 16Z" fill="#fffdf7" stroke="#b4904f" stroke-width="0.9" stroke-linejoin="round"/>
+          </svg>
+          <svg class="sky-dove sky-dove--3" viewBox="0 0 36 16" fill="none">
+            <path d="M2 12C9 4 15 6 18 11C21 6 27 4 34 12" stroke="#7c6344" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="sky-dove sky-dove--4" viewBox="0 0 36 16" fill="none">
+            <path d="M2 12C9 4 15 6 18 11C21 6 27 4 34 12" stroke="#8f724d" stroke-width="1.35" stroke-linecap="round"/>
+          </svg>
+          <svg class="sky-dove sky-dove--5" viewBox="0 0 36 16" fill="none">
+            <path d="M2 12C9 4 15 6 18 11C21 6 27 4 34 12" stroke="#a68652" stroke-width="1.25" stroke-linecap="round"/>
+          </svg>
+        </div>
+
         <div class="art-mat art-mat--arch parallax-layer">
           <div class="art-glint" aria-hidden="true"></div>
           <div class="art-canvas-well art-canvas-well--arch">
@@ -177,6 +244,17 @@
               fetchpriority="high"
               decoding="async"
             >
+            <!-- Soft warm golden sunlight flare radiating behind the painted cross on scroll -->
+            <div class="painting-sunflare" aria-hidden="true"></div>
+            <!-- Delicate distant birds drifting across the painted sky -->
+            <div class="painting-birds" aria-hidden="true">
+              <svg class="mini-bird mini-bird--1" viewBox="0 0 28 12" fill="none">
+                <path d="M1 9C7 2 11 4 14 8C17 4 21 2 27 9" stroke="rgba(68, 52, 36, 0.58)" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              <svg class="mini-bird mini-bird--2" viewBox="0 0 28 12" fill="none">
+                <path d="M1 9C7 2 11 4 14 8C17 4 21 2 27 9" stroke="rgba(68, 52, 36, 0.46)" stroke-width="1.1" stroke-linecap="round"/>
+              </svg>
+            </div>
           </div>
         </div>
         <figcaption class="art-caption">Our Lady of Lourdes Church &middot; Manapparai</figcaption>
