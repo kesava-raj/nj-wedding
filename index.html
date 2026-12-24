@@ -37,77 +37,90 @@
   <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- =========================================================
-       BOTANICAL DECKLE-EDGE "NJ" OPENING COVER
-       Inspired by the family's ivory, champagne-gold & sage card
+       3D INTERACTIVE ENVELOPE "NJ" OPENING COVER
+       Tap the wax seal → flap flips 3D → NJ card glides out → site blooms
        ========================================================= -->
-  <section id="cover" class="cover" aria-label="Wedding invitation cover">
-    <div class="cover-panel cover-panel--left" aria-hidden="true"></div>
-    <div class="cover-panel cover-panel--right" aria-hidden="true"></div>
+  <section id="cover" class="cover" aria-label="Wedding invitation envelope cover">
+    <!-- Sunlit botanical flat-lay table backdrop -->
+    <img class="cover-table-bg" src="assets/cover-stationery.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+    <div class="cover-table-veil" aria-hidden="true"></div>
 
-    <div class="cover-stage" data-tilt>
-      <img class="cover-flatlay" src="assets/cover-stationery.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
-      <div class="cover-sheen" aria-hidden="true"></div>
+    <div class="envelope-scene" data-tilt>
+      <p class="env-eyebrow" aria-hidden="true">For our dearest family &amp; friends</p>
 
-      <div class="cover-content">
-        <!-- Delicate olive-gold botanical sprig -->
-        <svg class="cover-sprig" viewBox="0 0 48 44" width="38" height="34" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M24 41V10"/>
-          <path d="M24 12C20 8 20 3 24 2C28 3 28 8 24 12Z" fill="currentColor" fill-opacity="0.22"/>
-          <path d="M24 22C17 20 13 15 12 10C17 11 22 15 24 22Z" fill="currentColor" fill-opacity="0.18"/>
-          <path d="M24 22C31 20 35 15 36 10C31 11 26 15 24 22Z" fill="currentColor" fill-opacity="0.18"/>
-          <path d="M24 31C16 29 12 24 10 19C16 20 21 24 24 31Z" fill="currentColor" fill-opacity="0.16"/>
-          <path d="M24 31C32 29 36 24 38 19C32 20 27 24 24 31Z" fill="currentColor" fill-opacity="0.16"/>
-        </svg>
-
-        <p class="cover-blessing">
-          With the blessings of God the Almighty<br>
-          &amp; our Blessed Mother Mary
-        </p>
-
-        <div class="nj-monogram" aria-label="NJ Monogram">
-          <span class="nj-letter nj-letter--n">N</span>
-          <span class="nj-letter nj-letter--j">J</span>
+      <div id="envelope" class="envelope">
+        <!-- Back wall & inner champagne-gold silk liner -->
+        <div class="env-back" aria-hidden="true">
+          <div class="env-liner-pattern"></div>
         </div>
 
-        <p class="cover-kicker">Holy Matrimony</p>
+        <!-- The printed NJ invitation card tucked INSIDE the envelope -->
+        <div class="env-card" aria-hidden="true">
+          <div class="env-card-sheen"></div>
+          <div class="env-card-border">
+            <svg class="cover-sprig" viewBox="0 0 48 44" width="28" height="26" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 41V10"/>
+              <path d="M24 12C20 8 20 3 24 2C28 3 28 8 24 12Z" fill="currentColor" fill-opacity="0.24"/>
+              <path d="M24 22C17 20 13 15 12 10C17 11 22 15 24 22Z" fill="currentColor" fill-opacity="0.2"/>
+              <path d="M24 22C31 20 35 15 36 10C31 11 26 15 24 22Z" fill="currentColor" fill-opacity="0.2"/>
+              <path d="M24 31C16 29 12 24 10 19C16 20 21 24 24 31Z" fill="currentColor" fill-opacity="0.18"/>
+              <path d="M24 31C32 29 36 24 38 19C32 20 27 24 24 31Z" fill="currentColor" fill-opacity="0.18"/>
+            </svg>
 
-        <div class="rings-lockup" aria-hidden="true">
-          <span class="ornament-line"></span>
-          <svg class="rings-svg" viewBox="0 0 46 24" width="38" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
-            <circle cx="17" cy="12" r="8.5"/>
-            <circle cx="29" cy="12" r="8.5"/>
-            <path d="M17 3.5l1.2-2h-2.4z" fill="currentColor" stroke="none"/>
-          </svg>
-          <span class="rings-of">OF</span>
-          <span class="ornament-line"></span>
+            <p class="env-card-top">With the blessings of God &amp; our families</p>
+
+            <div class="nj-monogram nj-monogram--env">
+              <span class="nj-letter nj-letter--n">N</span>
+              <span class="nj-letter nj-letter--j">J</span>
+            </div>
+
+            <p class="env-card-kicker">Holy Matrimony</p>
+            <div class="rings-lockup rings-lockup--env">
+              <span class="ornament-line"></span>
+              <svg class="rings-svg" viewBox="0 0 46 24" width="28" height="15" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="17" cy="12" r="8.5"/>
+                <circle cx="29" cy="12" r="8.5"/>
+              </svg>
+              <span class="rings-of">OF</span>
+              <span class="ornament-line"></span>
+            </div>
+
+            <p class="env-card-names">Issack Navin <span class="cover-amp">&amp;</span> Joy Prasanna</p>
+            <p class="env-card-date">Sunday, 24<sup>th</sup> January 2027 &middot; 10:30 A.M.</p>
+          </div>
         </div>
 
-        <h1 class="cover-names">
-          <span class="cover-couple-line">Issack Navin <span class="cover-amp">&amp;</span> Joy Prasanna</span>
-        </h1>
-
-        <div class="cover-date-row" aria-label="Sunday, 24 January 2027 at 10:30 A.M.">
-          <span class="cd-side">On Sunday</span>
-          <span class="cd-divider" aria-hidden="true"></span>
-          <span class="cd-center">
-            <strong>24<sup>th</sup></strong>
-            <small>January &middot; 2027</small>
-          </span>
-          <span class="cd-divider" aria-hidden="true"></span>
-          <span class="cd-side">10:30 A.M.</span>
+        <!-- Envelope front pocket flaps (left, right, bottom folds) -->
+        <div class="env-pocket" aria-hidden="true">
+          <div class="env-fold env-fold--left"></div>
+          <div class="env-fold env-fold--right"></div>
+          <div class="env-fold env-fold--bottom"></div>
+          <div class="env-front-label">
+            <span class="env-addressee">You are cordially invited</span>
+          </div>
         </div>
 
-        <button id="open-btn" class="wax-seal-btn" type="button" aria-describedby="seal-hint">
+        <!-- 3D hinged top triangular flap (flips open in 3D!) -->
+        <div class="env-flap" aria-hidden="true">
+          <div class="env-flap-face env-flap-front">
+            <span class="env-flap-gold-v"></span>
+          </div>
+          <div class="env-flap-face env-flap-inner"></div>
+        </div>
+
+        <!-- Interactive embossed champagne-gold NJ wax seal -->
+        <button id="open-btn" class="env-seal-btn" type="button" aria-label="Break the NJ wax seal to open the wedding invitation" aria-describedby="seal-hint">
           <span class="seal-ripple" aria-hidden="true"></span>
           <span class="wax-seal" aria-hidden="true">
             <span class="wax-seal-rim">
               <span class="wax-seal-monogram">NJ</span>
             </span>
           </span>
-          <span class="open-pill">Open Invitation</span>
         </button>
-        <p id="seal-hint" class="tap-hint">&#10022; Tap the NJ seal to open &#10022;</p>
       </div>
+
+      <p class="env-below-title">Issack Navin <span class="cover-amp">&amp;</span> Joy Prasanna</p>
+      <p id="seal-hint" class="tap-hint env-tap-hint">&#10022; Tap the NJ wax seal to unseal &amp; open &#10022;</p>
     </div>
   </section>
 

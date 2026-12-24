@@ -96,41 +96,74 @@
   }
 
   /* -------------------------------------------------------------------
-     GATEFOLD COVER OPEN / REPLAY
+     4-ACT 3D ENVELOPE OPEN / REPLAY CHOREOGRAPHY
+     Act 1: Wax seal ripples, sparks & breaks away
+     Act 2: Hinged triangular flap flips open in true 3D
+     Act 3: Printed NJ card slides up out of the envelope pocket
+     Act 4: Card blooms seamlessly into the full wedding invitation
      ------------------------------------------------------------------- */
+  let coverBusy = false;
+  let coverTimers = [];
+
+  function clearCoverTimers() {
+    coverTimers.forEach((id) => clearTimeout(id));
+    coverTimers = [];
+  }
+
   function openInvitation() {
-    if (!cover || cover.hidden) return;
+    if (!cover || cover.hidden || coverBusy) return;
+    coverBusy = true;
+    clearCoverTimers();
+
+    if (prefersReducedMotion.matches) {
+      cover.classList.add('is-exiting');
+      body.classList.remove('cover-active');
+      body.classList.add('is-open');
+      coverTimers.push(setTimeout(() => {
+        cover.hidden = true;
+        cover.classList.remove('is-exiting');
+        coverBusy = false;
+        initScratchFoil();
+      }, 280));
+      return;
+    }
+
     const rect = openBtn?.getBoundingClientRect();
     if (rect) {
-      triggerGoldBurst(rect.left + rect.width / 2, rect.top + 46, 56);
+      triggerGoldBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 60);
     }
 
-    cover.classList.add('is-opening');
-    body.classList.remove('cover-active');
-    body.classList.add('is-open');
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    // Act 1: break seal & flip flap open in 3D
+    cover.classList.add('is-unsealing');
 
-    const finish = () => {
+    // Act 2: pull printed NJ card up out of envelope pocket
+    coverTimers.push(setTimeout(() => {
+      cover.classList.add('is-card-rising');
+    }, 520));
+
+    // Act 3: reveal live hero underneath while card blooms & dissolves
+    coverTimers.push(setTimeout(() => {
+      body.classList.remove('cover-active');
+      body.classList.add('is-open');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      cover.classList.add('is-exiting');
+    }, 1520));
+
+    // Act 4: clean hide & initialize scratch foil
+    coverTimers.push(setTimeout(() => {
       cover.hidden = true;
-      cover.classList.remove('is-opening');
+      cover.classList.remove('is-unsealing', 'is-card-rising', 'is-exiting');
+      coverBusy = false;
       initScratchFoil();
-    };
-
-    const anims = cover.getAnimations();
-    if (anims.length > 0) {
-      Promise.race([
-        Promise.allSettled(anims.map((a) => a.finished)),
-        new Promise((resolve) => setTimeout(resolve, 1250))
-      ]).then(finish);
-    } else {
-      setTimeout(finish, prefersReducedMotion.matches ? 260 : 1050);
-    }
+    }, 2250));
   }
 
   function replayCover() {
     if (!cover) return;
+    clearCoverTimers();
+    coverBusy = false;
     cover.hidden = false;
-    cover.classList.remove('is-opening');
+    cover.classList.remove('is-unsealing', 'is-card-rising', 'is-exiting');
     body.classList.add('cover-active');
     body.classList.remove('is-open');
     window.scrollTo({ top: 0, behavior: 'auto' });

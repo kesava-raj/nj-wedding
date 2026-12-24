@@ -333,7 +333,11 @@ body.petals-paused .motion-icon {
 }
 
 /* =====================================================================
-   BOTANICAL DECKLE-EDGE "NJ" COVER (Matches Printed Invitation)
+   3D INTERACTIVE LUXURY ENVELOPE "NJ" COVER
+   Act 1: Wax seal shimmers, ripples & pops away
+   Act 2: Hinged triangular flap flips open in true 3D (gold silk liner!)
+   Act 3: Printed NJ invitation card slides gracefully out of the pocket
+   Act 4: Card blooms seamlessly into the full wedding invitation
    ===================================================================== */
 .cover {
   position: fixed;
@@ -341,24 +345,14 @@ body.petals-paused .motion-icon {
   z-index: 100;
   display: grid;
   place-items: center;
-  padding: 0;
-  background: radial-gradient(circle at 50% 45%, #fbf8f1, #ede4d2 100%);
+  padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+  background: #f5eee0;
   overflow: hidden;
-  perspective: 1400px;
-  transition:
-    opacity 0.9s var(--ease-editorial) 0.35s,
-    visibility 0.9s var(--ease-editorial) 0.35s,
-    display 0.9s;
+  transition: opacity 0.7s var(--ease-editorial), visibility 0.7s var(--ease-editorial), display 0.7s;
   transition-behavior: allow-discrete;
 }
 
-@media (min-width: 600px) {
-  .cover {
-    padding: clamp(0.8rem, 2.5vh, 1.8rem) 1rem;
-  }
-}
-
-.cover.is-opening {
+.cover.is-exiting {
   opacity: 0;
   pointer-events: none;
 }
@@ -369,77 +363,8 @@ body.petals-paused .motion-icon {
   visibility: hidden;
 }
 
-.cover-panel {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50.6%;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(250, 246, 238, 0.96), rgba(240, 232, 216, 0.98));
-  transition: transform 1.05s var(--ease-editorial);
-  z-index: 1;
-}
-
-.cover-panel--left {
-  left: 0;
-  transform-origin: left center;
-  border-right: 1px solid rgba(180, 144, 79, 0.25);
-}
-
-.cover-panel--right {
-  right: 0;
-  transform-origin: right center;
-  border-left: 1px solid rgba(180, 144, 79, 0.25);
-}
-
-.cover.is-opening .cover-panel--left {
-  transform: translateX(-102%) rotateY(14deg);
-}
-
-.cover.is-opening .cover-panel--right {
-  transform: translateX(102%) rotateY(-14deg);
-}
-
-.cover-stage {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100dvh;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background-color: #faf6ee;
-  transition: opacity 0.65s var(--ease-editorial), transform 0.7s var(--ease-editorial);
-}
-
-@media (min-width: 600px) {
-  .cover-stage {
-    width: min(100%, 34rem);
-    height: min(94dvh, 48rem);
-    border-radius: 10px;
-    border: 1px solid rgba(180, 144, 79, 0.48);
-    box-shadow:
-      0 30px 72px rgba(60, 47, 37, 0.18),
-      0 4px 16px rgba(180, 144, 79, 0.14);
-  }
-}
-
-.cover.is-opening .cover-stage {
-  opacity: 0;
-  transform: scale(1.04) translateY(-16px);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @starting-style {
-    .cover-stage {
-      opacity: 0;
-      transform: translateY(20px) scale(0.97);
-    }
-  }
-}
-
-.cover-flatlay {
-  position: absolute;
+.cover-table-bg {
+  position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -447,65 +372,151 @@ body.petals-paused .motion-icon {
   object-position: center;
   pointer-events: none;
   z-index: 0;
+  transition: transform 1.6s var(--ease-editorial), opacity 0.9s ease;
 }
 
-.cover-sheen {
-  position: absolute;
+.cover-table-veil {
+  position: fixed;
   inset: 0;
-  z-index: 1;
   pointer-events: none;
-  background: linear-gradient(122deg, transparent 36%, rgba(255, 251, 236, 0.36) 50%, transparent 64%);
-  transform: translateX(-150%);
+  z-index: 1;
+  background: radial-gradient(circle at 50% 48%, rgba(250, 246, 238, 0.25), rgba(244, 236, 220, 0.62) 100%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .cover-sheen {
-    animation: cover-sheen-sweep 7.5s ease-in-out 1s infinite;
-  }
-  @keyframes cover-sheen-sweep {
-    0%, 72% { transform: translateX(-150%); }
-    100% { transform: translateX(150%); }
-  }
+.cover.is-exiting .cover-table-bg {
+  transform: scale(1.06);
+  opacity: 0.4;
 }
 
-.cover-content {
+.envelope-scene {
   position: relative;
   z-index: 2;
-  width: 100%;
-  padding: 2rem clamp(1.4rem, 5vw, 2.6rem);
-  text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  width: 100%;
+  perspective: 1500px;
 }
 
-.cover-sprig {
-  color: var(--gold);
-  margin-bottom: 0.45rem;
-}
-
-.cover-blessing {
+.env-eyebrow {
   font-family: var(--font-display);
-  font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.84rem);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  line-height: 1.5;
+  font-style: italic;
+  font-size: clamp(0.96rem, 2.5vw, 1.12rem);
+  letter-spacing: 0.08em;
   color: var(--ink-soft);
-  margin-bottom: 0.35rem;
+  margin-bottom: clamp(1rem, 3vh, 1.7rem);
+  transition: opacity 0.5s ease, transform 0.6s var(--ease-editorial);
 }
 
-/* Signature interlocking champagne-gold "NJ" Monogram */
+.cover.is-unsealing .env-eyebrow,
+.cover.is-card-rising .env-eyebrow,
+.cover.is-exiting .env-eyebrow {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+/* Envelope container (3:2 realistic luxury proportion) */
+.envelope {
+  position: relative;
+  width: min(92vw, 27.5rem);
+  aspect-ratio: 3 / 2.08;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 28px 46px rgba(60, 47, 37, 0.24)) drop-shadow(0 6px 14px rgba(96, 70, 32, 0.14));
+  transition: transform 0.9s var(--ease-editorial), opacity 0.8s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover:not(.is-unsealing):not(.is-card-rising) .envelope {
+    animation: env-float 5.2s ease-in-out infinite;
+  }
+  @keyframes env-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+}
+
+/* Back wall & antique champagne-gold silk envelope liner */
+.env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #ede2ca, #dfd0b0);
+  border: 1px solid rgba(180, 144, 79, 0.45);
+  z-index: 0;
+}
+
+.env-liner-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.42;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(180, 144, 79, 0.35) 0, rgba(180, 144, 79, 0.35) 1px, transparent 1px, transparent 18px),
+    repeating-linear-gradient(-45deg, rgba(180, 144, 79, 0.25) 0, rgba(180, 144, 79, 0.25) 1px, transparent 1px, transparent 18px);
+}
+
+/* The printed NJ card tucked inside the envelope */
+.env-card {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 6%;
+  bottom: 6%;
+  z-index: 2;
+  border-radius: 6px;
+  padding: 0.42rem;
+  background: linear-gradient(160deg, #fffdf9, #f7f1e3);
+  border: 1px solid var(--gold);
+  box-shadow: 0 8px 26px rgba(60, 47, 37, 0.14);
+  overflow: hidden;
+  transition: transform 0.95s var(--ease-editorial), opacity 0.65s var(--ease-editorial), box-shadow 0.8s ease;
+}
+
+.env-card-border {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(180, 144, 79, 0.42);
+  border-radius: 3px;
+  padding: 0.65rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.env-card-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 32%, rgba(255, 252, 236, 0.68) 50%, transparent 68%);
+  transform: translateX(-160%);
+}
+
+.env-card-top {
+  font-family: var(--font-display);
+  font-size: clamp(0.56rem, 1.55vw, 0.68rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0.15rem 0 0.05rem;
+}
+
 .nj-monogram {
   position: relative;
   display: inline-flex;
   align-items: flex-start;
   justify-content: center;
-  height: clamp(5.8rem, 17vw, 7.6rem);
-  width: clamp(6.6rem, 19vw, 8.6rem);
-  margin: 0.1rem auto 0.25rem;
-  line-height: 0.85;
   user-select: none;
+  line-height: 0.85;
+}
+
+.nj-monogram--env {
+  height: clamp(3.3rem, 10vw, 4.4rem);
+  width: clamp(4rem, 12vw, 5rem);
+  margin: 0.02rem auto;
 }
 
 .nj-letter {
@@ -515,27 +526,27 @@ body.petals-paused .motion-icon {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 2px 3px rgba(96, 70, 32, 0.22));
+  filter: drop-shadow(0 1px 2px rgba(96, 70, 32, 0.2));
 }
 
 .nj-letter--n {
-  font-size: clamp(5rem, 15vw, 6.4rem);
-  transform: translate(-0.22em, -0.04em);
+  font-size: clamp(2.85rem, 8.6vw, 3.85rem);
+  transform: translate(-0.18em, -0.04em);
 }
 
 .nj-letter--j {
-  font-size: clamp(5.3rem, 15.8vw, 6.8rem);
-  transform: translate(-0.24em, 0.16em);
+  font-size: clamp(3.05rem, 9.2vw, 4.1rem);
+  transform: translate(-0.22em, 0.14em);
 }
 
-.cover-kicker {
+.env-card-kicker {
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 3.2vw, 1.42rem);
+  font-size: clamp(0.74rem, 2.3vw, 0.94rem);
   font-weight: 600;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--ink);
-  margin-top: 0.35rem;
+  margin-top: 0.12rem;
 }
 
 .rings-lockup {
@@ -548,36 +559,316 @@ body.petals-paused .motion-icon {
   color: var(--gold);
 }
 
+.rings-lockup--env {
+  width: min(9.5rem, 62%);
+  margin: 0.12rem auto 0.22rem;
+}
+
 .rings-lockup--card {
   width: min(16rem, 76%);
   margin: 0.45rem auto 0.9rem;
 }
 
-.rings-svg {
-  flex-shrink: 0;
-}
+.rings-svg { flex-shrink: 0; }
 
 .rings-of {
   font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   color: var(--ink-muted);
 }
 
-.cover-names {
-  margin: 0.05rem 0 0.75rem;
-  line-height: 1.15;
-}
-
-.cover-couple-line {
+.env-card-names {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.42rem, 4.6vw, 1.95rem);
+  font-size: clamp(0.95rem, 3vw, 1.24rem);
   color: var(--ink);
-  letter-spacing: 0.02em;
+  line-height: 1.2;
 }
 
+.env-card-date {
+  margin-top: 0.22rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.62rem, 1.8vw, 0.76rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.env-card-date sup { font-size: 0.65em; }
+
+/* Envelope front pocket (three beveled paper folds) */
+.env-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 6px;
+  overflow: hidden;
+  pointer-events: none;
+  transition: transform 0.9s var(--ease-editorial), opacity 0.7s ease;
+}
+
+.env-fold {
+  position: absolute;
+  inset: 0;
+}
+
+.env-fold--left {
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+  background: linear-gradient(115deg, #fbf7ee 0%, #efe6d4 100%);
+  border-left: 1px solid rgba(180, 144, 79, 0.3);
+}
+
+.env-fold--right {
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+  background: linear-gradient(-115deg, #f8f3e8 0%, #e9dec7 100%);
+  border-right: 1px solid rgba(180, 144, 79, 0.3);
+}
+
+.env-fold--bottom {
+  clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+  background: linear-gradient(180deg, #fffdf8 0%, #f1e9d8 65%, #e8dcc4 100%);
+  filter: drop-shadow(0 -2px 6px rgba(96, 70, 32, 0.12));
+}
+
+.env-front-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10%;
+  text-align: center;
+}
+
+.env-addressee {
+  font-family: var(--font-script);
+  font-size: clamp(1.15rem, 3.6vw, 1.55rem);
+  color: var(--ink-soft);
+  opacity: 0.78;
+}
+
+/* 3D hinged triangular TOP FLAP */
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  z-index: 4;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 0.85s var(--ease-editorial), z-index 0s 0.42s;
+}
+
+.env-flap-face {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.env-flap-front {
+  background: linear-gradient(180deg, #fffdf7 0%, #f2ead8 78%, #e5d8bd 100%);
+  filter: drop-shadow(0 6px 10px rgba(60, 47, 37, 0.14));
+}
+
+.env-flap-gold-v {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 99%, 50% 96.5%, 97% 0, 3% 0, 50% 96.5%, 50% 99%);
+  background: linear-gradient(135deg, #b4904f, #ead7a6, #8f6e34);
+  opacity: 0.75;
+}
+
+.env-flap-inner {
+  transform: rotateX(180deg);
+  background:
+    repeating-linear-gradient(45deg, rgba(180, 144, 79, 0.25) 0, rgba(180, 144, 79, 0.25) 1px, transparent 1px, transparent 14px),
+    linear-gradient(180deg, #e5d3ab, #d9c290);
+}
+
+/* Interactive NJ Wax Seal sitting directly on the flap tip */
+.env-seal-btn {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 50%;
+  transition: transform 0.55s var(--ease-spring), opacity 0.45s ease;
+}
+
+.seal-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+}
+
+.wax-seal {
+  width: clamp(72px, 19vw, 88px);
+  height: clamp(72px, 19vw, 88px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 32% 28%, #ecd9a6, #b9934c 58%, #85622a 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 250, 234, 0.58),
+    inset 0 -4px 10px rgba(74, 52, 18, 0.48),
+    0 12px 28px rgba(60, 42, 16, 0.36),
+    0 0 0 3px rgba(180, 144, 79, 0.26);
+  position: relative;
+  transition: transform 0.45s var(--ease-spring);
+}
+
+.wax-seal::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 47% 53% 49% 51% / 51% 46% 54% 49%;
+  background: radial-gradient(circle at 30% 30%, #dec588, #8c6930);
+  z-index: -1;
+}
+
+.wax-seal-rim {
+  width: 76%;
+  height: 76%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid rgba(255, 248, 224, 0.8);
+  box-shadow: inset 0 1px 4px rgba(74, 52, 18, 0.28);
+}
+
+.wax-seal-monogram {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 3.8vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff9ec;
+  text-shadow: 0 1px 2px rgba(74, 52, 18, 0.45);
+}
+
+.env-seal-btn:hover .wax-seal {
+  transform: scale(1.1);
+}
+
+.env-seal-btn:active .wax-seal {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wax-seal {
+    animation: seal-breathe 3s ease-in-out infinite;
+  }
+  .env-seal-btn:hover .wax-seal { animation-play-state: paused; }
+  @keyframes seal-breathe {
+    0%, 100% { box-shadow: inset 0 2px 6px rgba(255, 250, 234, 0.58), inset 0 -4px 10px rgba(74, 52, 18, 0.48), 0 12px 26px rgba(60, 42, 16, 0.3), 0 0 0 3px rgba(180, 144, 79, 0.24); }
+    50% { box-shadow: inset 0 2px 6px rgba(255, 250, 234, 0.68), inset 0 -4px 10px rgba(74, 52, 18, 0.48), 0 14px 32px rgba(60, 42, 16, 0.4), 0 0 0 11px rgba(180, 144, 79, 0.14); }
+  }
+}
+
+.env-below-title {
+  margin-top: clamp(1.2rem, 3.2vh, 1.8rem);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 4.4vw, 1.85rem);
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  transition: opacity 0.45s ease, transform 0.6s var(--ease-editorial);
+}
+
+.env-tap-hint {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  transition: opacity 0.45s ease;
+}
+
+.cover.is-unsealing .env-below-title,
+.cover.is-unsealing .env-tap-hint,
+.cover.is-card-rising .env-below-title,
+.cover.is-card-rising .env-tap-hint {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* === ACT 1: SEAL BREAKS & FLAP FLIPS OPEN === */
+.cover.is-unsealing .seal-ripple {
+  animation: ripple-expand 0.85s var(--ease-editorial) forwards;
+}
+
+@keyframes ripple-expand {
+  0% { opacity: 0.95; transform: scale(0.95); }
+  100% { opacity: 0; transform: scale(3.5); }
+}
+
+.cover.is-unsealing .env-seal-btn {
+  transform: translate(-50%, -50%) scale(1.22) rotate(-10deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cover.is-unsealing .env-flap,
+.cover.is-card-rising .env-flap,
+.cover.is-exiting .env-flap {
+  transform: rotateX(178deg);
+  z-index: 1;
+}
+
+/* === ACT 2: PRINTED NJ CARD RISES OUT OF POCKET === */
+.cover.is-card-rising .env-seal-btn,
+.cover.is-exiting .env-seal-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cover.is-card-rising .env-card {
+  z-index: 6;
+  transform: translateY(-22%) scale(1.08);
+  box-shadow: 0 28px 64px rgba(60, 47, 37, 0.26);
+}
+
+.cover.is-card-rising .env-card-sheen {
+  animation: card-rise-sheen 0.9s var(--ease-editorial) 0.1s forwards;
+}
+
+@keyframes card-rise-sheen {
+  from { transform: translateX(-160%); }
+  to { transform: translateX(160%); }
+}
+
+.cover.is-card-rising .env-pocket {
+  transform: translateY(22%);
+  opacity: 0.3;
+}
+
+/* === ACT 3: CARD BLOOMS SEAMLESSLY INTO THE SITE === */
+.cover.is-exiting .env-card {
+  z-index: 6;
+  transform: translateY(-34%) scale(1.24);
+  opacity: 0;
+}
+
+.cover.is-exiting .env-pocket,
+.cover.is-exiting .env-back {
+  opacity: 0;
+  transform: translateY(34%);
+}
+
+/* Shared typography tokens used across hero, cover, & card */
 .script-name {
   font-family: var(--font-script);
   font-weight: 400;
@@ -592,20 +883,14 @@ body.petals-paused .motion-icon {
   font-weight: 400;
 }
 
-/* Printed-card three-column editorial date lockup */
-.cover-date-row,
+/* Printed-card three-column editorial date lockup (used in Save the Date card) */
 .card-date-lockup {
   display: grid;
   grid-template-columns: 1fr auto auto auto 1fr;
   align-items: center;
   gap: 0.55rem 0.75rem;
-  width: min(100%, 22rem);
-  margin: 0.15rem auto 1.25rem;
-}
-
-.card-date-lockup {
-  margin: 0.5rem auto 0.9rem;
   width: min(100%, 23rem);
+  margin: 0.5rem auto 0.9rem;
 }
 
 .cd-divider {
@@ -662,125 +947,8 @@ body.petals-paused .motion-icon {
   line-height: 1.25;
 }
 
-/* Champagne-Gold Embossed "NJ" Wax Seal */
-.wax-seal-btn {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.65rem;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  padding: 0.25rem;
-}
-
-.seal-ripple {
-  position: absolute;
-  top: 4px;
-  left: 50%;
-  width: 86px;
-  height: 86px;
-  margin-left: -43px;
-  border-radius: 50%;
-  border: 1.5px solid var(--gold);
-  opacity: 0;
-  transform: scale(0.9);
-  pointer-events: none;
-}
-
-.cover.is-opening .seal-ripple {
-  animation: ripple-expand 0.9s var(--ease-editorial) forwards;
-}
-
-@keyframes ripple-expand {
-  0% { opacity: 0.9; transform: scale(0.9); }
-  100% { opacity: 0; transform: scale(3.2); }
-}
-
-.wax-seal {
-  width: 86px;
-  height: 86px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle at 32% 28%, #e8d49f, #b9934c 58%, #88652c 100%);
-  box-shadow:
-    inset 0 2px 6px rgba(255, 250, 234, 0.55),
-    inset 0 -4px 10px rgba(74, 52, 18, 0.45),
-    0 10px 24px rgba(96, 70, 32, 0.3),
-    0 0 0 3px rgba(180, 144, 79, 0.24);
-  position: relative;
-  transition: transform 0.55s var(--ease-spring), box-shadow 0.35s ease;
-}
-
-.wax-seal::before {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 47% 53% 49% 51% / 51% 46% 54% 49%;
-  background: radial-gradient(circle at 30% 30%, #dec588, #8c6930);
-  z-index: -1;
-}
-
-.wax-seal-rim {
-  width: 66px;
-  height: 66px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  border: 1.4px solid rgba(255, 248, 224, 0.78);
-  box-shadow: inset 0 1px 4px rgba(74, 52, 18, 0.28);
-}
-
-.wax-seal-monogram {
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #fff9ec;
-  text-shadow: 0 1px 2px rgba(74, 52, 18, 0.42);
-}
-
-.wax-seal-btn:hover .wax-seal {
-  transform: scale(1.08);
-}
-
-.wax-seal-btn:active .wax-seal {
-  transform: scale(0.94);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .wax-seal {
-    animation: seal-breathe 3.4s ease-in-out infinite;
-  }
-  .wax-seal-btn:hover .wax-seal {
-    animation-play-state: paused;
-  }
-  @keyframes seal-breathe {
-    0%, 100% { box-shadow: inset 0 2px 6px rgba(255, 250, 234, 0.55), inset 0 -4px 10px rgba(74, 52, 18, 0.45), 0 10px 24px rgba(96, 70, 32, 0.26), 0 0 0 3px rgba(180, 144, 79, 0.22); }
-    50% { box-shadow: inset 0 2px 6px rgba(255, 250, 234, 0.65), inset 0 -4px 10px rgba(74, 52, 18, 0.45), 0 14px 30px rgba(96, 70, 32, 0.34), 0 0 0 9px rgba(180, 144, 79, 0.12); }
-  }
-}
-
-.open-pill {
-  font-family: var(--font-display);
-  font-size: 0.88rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ink);
-  border-bottom: 1px solid var(--gold);
-  padding-bottom: 0.14rem;
-}
-
-.tap-hint {
-  margin-top: 0.45rem;
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
+.cover-sprig {
+  color: var(--gold);
 }
 
 /* =====================================================================
